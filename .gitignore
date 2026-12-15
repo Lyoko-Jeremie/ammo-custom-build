@@ -1,0 +1,22 @@
+# 依赖目录
+node_modules/
+
+# 编译中间产物（CMake/Ninja、tsc 输出、原生 CLI 构建与样本）
+**/build/
+**/tsbuild/
+dna-cli/out/
+
+# 各时间戳构建目录中的二进制产物（保留 info.json、README、types、docs、测试与日志）
+/20[0-9][0-9][0-1][0-9][0-3][0-9]-[0-9][0-9][0-9][0-9]/ammo.js
+/20[0-9][0-9][0-1][0-9][0-3][0-9]-[0-9][0-9][0-9][0-9]/ammo.wasm.js
+/20[0-9][0-9][0-1][0-9][0-3][0-9]-[0-9][0-9][0-9][0-9]/ammo.wasm.wasm
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 编辑器 / 系统临时文件
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
