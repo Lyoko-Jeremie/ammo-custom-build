@@ -1,0 +1,2622 @@
+{
+  "interfaces": 136,
+  "matched": 118,
+  "no_cpp_class": [
+    "ConcreteContactResultCallback",
+    "ConcreteRayResultCallback",
+    "DebugDrawer",
+    "MotionState",
+    "btCollisionObjectArray",
+    "btConstCollisionObjectArray",
+    "btConstraintSetting",
+    "btFaceArray",
+    "btIndexedMeshArray",
+    "btIntArray",
+    "btQuadWord",
+    "btScalarArray",
+    "btSoftBodyArray",
+    "btVector3Array",
+    "tAnchorArray",
+    "tFaceArray",
+    "tMaterialArray",
+    "tNodeArray"
+  ],
+  "rows": [
+    {
+      "interface": "btSoftBody",
+      "header": "bullet\\src\\BulletSoftBody\\btSoftBody.h",
+      "exported_count": 62,
+      "cpp_public_count": 88,
+      "missing": [
+        "PSolve_Anchors",
+        "PSolve_Links",
+        "PSolve_RContacts",
+        "PSolve_SContacts",
+        "VSolve_Links",
+        "addAeroForceToFace",
+        "addVelocity",
+        "appendAngularJoint",
+        "appendLinearJoint",
+        "appendNote",
+        "applyClusters",
+        "applyForces",
+        "calculateSerializeBufferSize",
+        "checkContact",
+        "cleanupClusters",
+        "clusterAImpulse",
+        "clusterCom",
+        "clusterCount",
+        "clusterDAImpulse",
+        "clusterDCImpulse",
+        "clusterDImpulse",
+        "clusterImpulse",
+        "clusterVAImpulse",
+        "clusterVImpulse",
+        "clusterVelocity",
+        "cutLink",
+        "dampClusters",
+        "defaultCollisionHandler",
+        "evaluateCom",
+        "getMass",
+        "getSolver",
+        "getVolume",
+        "getWindVelocity",
+        "getWorldInfo",
+        "indicesToPointers",
+        "initDefaults",
+        "initializeClusters",
+        "initializeFaceTree",
+        "integrateMotion",
+        "predictMotion",
+        "prepareClusters",
+        "randomizeConstraints",
+        "rayTest",
+        "refine",
+        "releaseCluster",
+        "releaseClusters",
+        "resetLinkRestLengths",
+        "serialize",
+        "setPose",
+        "setSoftBodySolver",
+        "setSolver",
+        "setTotalDensity",
+        "setVelocity",
+        "setVolumeDensity",
+        "setVolumeMass",
+        "setWindVelocity",
+        "solveClusters",
+        "solveCommonConstraints",
+        "solveConstraints",
+        "staticSolve",
+        "updateArea",
+        "updateBounds",
+        "updateClusters",
+        "updateConstants",
+        "updateLinkConstants",
+        "updateNormals",
+        "updatePose"
+      ]
+    },
+    {
+      "interface": "btConeTwistConstraint",
+      "header": "bullet\\src\\BulletDynamics\\ConstraintSolver\\btConeTwistConstraint.h",
+      "exported_count": 22,
+      "cpp_public_count": 19,
+      "missing": [
+        "GetPointForAngle",
+        "buildJacobian",
+        "calcAngleInfo2",
+        "calculateSerializeBufferSize",
+        "getBFrame",
+        "getFrameOffsetA",
+        "getInfo1",
+        "getInfo1NonVirtual",
+        "getInfo2",
+        "getInfo2NonVirtual",
+        "getRigidBodyA",
+        "getSolveTwistLimit",
+        "getSwingSpan1",
+        "serialize",
+        "setFrames",
+        "solveConstraintObsolete",
+        "updateRHS"
+      ]
+    },
+    {
+      "interface": "btGeneric6DofConstraint",
+      "header": "bullet\\src\\BulletDynamics\\ConstraintSolver\\btGeneric6DofConstraint.h",
+      "exported_count": 19,
+      "cpp_public_count": 19,
+      "missing": [
+        "calculateSerializeBufferSize",
+        "calculateTransforms",
+        "getAngle",
+        "getAxis",
+        "getCalculatedTransformA",
+        "getInfo1",
+        "getInfo1NonVirtual",
+        "getInfo2",
+        "getInfo2NonVirtual",
+        "getRelativePivotPosition",
+        "getUseFrameOffset",
+        "get_limit_motor_info2",
+        "serialize",
+        "setAxis",
+        "setFrames",
+        "testAngularLimitMotor",
+        "updateRHS"
+      ]
+    },
+    {
+      "interface": "btDbvtBroadphase",
+      "header": "bullet\\src\\BulletCollision\\BroadphaseCollision\\btDbvtBroadphase.h",
+      "exported_count": 1,
+      "cpp_public_count": 16,
+      "missing": [
+        "aabbTest",
+        "benchmark",
+        "calculateOverlappingPairs",
+        "collide",
+        "createProxy",
+        "destroyProxy",
+        "getAabb",
+        "getBroadphaseAabb",
+        "getOverlappingPairCache",
+        "optimize",
+        "performDeferredRemoval",
+        "printStats",
+        "rayTest",
+        "resetPool",
+        "setAabb",
+        "setVelocityPrediction"
+      ]
+    },
+    {
+      "interface": "btHingeConstraint",
+      "header": "bullet\\src\\BulletDynamics\\ConstraintSolver\\btHingeConstraint.h",
+      "exported_count": 21,
+      "cpp_public_count": 20,
+      "missing": [
+        "buildJacobian",
+        "calculateSerializeBufferSize",
+        "getAFrame",
+        "getBFrame",
+        "getInfo1",
+        "getInfo1NonVirtual",
+        "getInfo2",
+        "getInfo2Internal",
+        "getInfo2InternalUsingFrameOffset",
+        "getInfo2NonVirtual",
+        "getRigidBodyA",
+        "getSolveLimit",
+        "serialize",
+        "testLimit",
+        "updateRHS"
+      ]
+    },
+    {
+      "interface": "btDiscreteDynamicsWorld",
+      "header": "bullet\\src\\BulletDynamics\\Dynamics\\btDiscreteDynamicsWorld.h",
+      "exported_count": 37,
+      "cpp_public_count": 27,
+      "missing": [
+        "addCharacter",
+        "applyGravity",
+        "debugDrawConstraint",
+        "getConstraintSolver",
+        "getSimulationIslandManager",
+        "getWorldType",
+        "removeCharacter",
+        "removeVehicle",
+        "setConstraintSolver",
+        "setLatencyMotionStateInterpolation",
+        "setNumTasks",
+        "setSynchronizeAllMotionStates",
+        "synchronizeMotionStates",
+        "synchronizeSingleMotionState"
+      ]
+    },
+    {
+      "interface": "btConvexHullShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btConvexHullShape.h",
+      "exported_count": 17,
+      "cpp_public_count": 15,
+      "missing": [
+        "batchedUnitVectorGetSupportingVertexWithoutMargin",
+        "calculateSerializeBufferSize",
+        "getEdge",
+        "getName",
+        "getNumEdges",
+        "getNumPlanes",
+        "getPlane",
+        "getUnscaledPoints",
+        "getVertex",
+        "isInside",
+        "localGetSupportingVertexWithoutMargin",
+        "project",
+        "serialize"
+      ]
+    },
+    {
+      "interface": "btBvhTriangleMeshShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btBvhTriangleMeshShape.h",
+      "exported_count": 12,
+      "cpp_public_count": 12,
+      "missing": [
+        "buildOptimizedBvh",
+        "getName",
+        "getOptimizedBvh",
+        "getOwnsBvh",
+        "partialRefitTree",
+        "performConvexcast",
+        "processAllTriangles",
+        "refitTree",
+        "serialize",
+        "serializeSingleBvh",
+        "serializeSingleTriangleInfoMap",
+        "usesQuantizedAabbCompression"
+      ]
+    },
+    {
+      "interface": "btCollisionDispatcher",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionDispatcher.h",
+      "exported_count": 3,
+      "cpp_public_count": 13,
+      "missing": [
+        "allocateCollisionAlgorithm",
+        "clearManifold",
+        "dispatchAllCollisionPairs",
+        "findAlgorithm",
+        "freeCollisionAlgorithm",
+        "getCollisionConfiguration",
+        "getDispatcherFlags",
+        "getNewManifold",
+        "needsCollision",
+        "needsResponse",
+        "releaseManifold",
+        "setNearCallback"
+      ]
+    },
+    {
+      "interface": "btSliderConstraint",
+      "header": "bullet\\src\\BulletDynamics\\ConstraintSolver\\btSliderConstraint.h",
+      "exported_count": 23,
+      "cpp_public_count": 13,
+      "missing": [
+        "calculateSerializeBufferSize",
+        "getAncorInA",
+        "getAncorInB",
+        "getInfo1",
+        "getInfo1NonVirtual",
+        "getInfo2",
+        "getInfo2NonVirtual",
+        "getRigidBodyA",
+        "getUseFrameOffset",
+        "serialize",
+        "testAngLimits",
+        "testLinLimits"
+      ]
+    },
+    {
+      "interface": "btDispatcher",
+      "header": "bullet\\src\\BulletCollision\\BroadphaseCollision\\btDispatcher.h",
+      "exported_count": 2,
+      "cpp_public_count": 13,
+      "missing": [
+        "allocateCollisionAlgorithm",
+        "clearManifold",
+        "dispatchAllCollisionPairs",
+        "findAlgorithm",
+        "freeCollisionAlgorithm",
+        "getInternalManifoldPointer",
+        "getInternalManifoldPool",
+        "getNewManifold",
+        "needsCollision",
+        "needsResponse",
+        "releaseManifold"
+      ]
+    },
+    {
+      "interface": "btMatrix3x3",
+      "header": "bullet\\src\\LinearMath\\btMatrix3x3.h",
+      "exported_count": 8,
+      "cpp_public_count": 13,
+      "missing": [
+        "absolute",
+        "adjoint",
+        "deSerialize",
+        "deSerializeDouble",
+        "deSerializeFloat",
+        "getEulerZYX",
+        "serializeFloat",
+        "setFromOpenGLSubMatrix",
+        "tdotx",
+        "timesTranspose",
+        "transposeTimes"
+      ]
+    },
+    {
+      "interface": "btStridingMeshInterface",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btStridingMeshInterface.h",
+      "exported_count": 1,
+      "cpp_public_count": 11,
+      "missing": [
+        "InternalProcessAllTriangles",
+        "calculateAabbBruteForce",
+        "getLockedReadOnlyVertexIndexBase",
+        "getLockedVertexIndexBase",
+        "getNumSubParts",
+        "hasPremadeAabb",
+        "preallocateIndices",
+        "preallocateVertices",
+        "serialize",
+        "unLockReadOnlyVertexBase",
+        "unLockVertexBase"
+      ]
+    },
+    {
+      "interface": "btVector3",
+      "header": "bullet\\src\\LinearMath\\btVector3.h",
+      "exported_count": 28,
+      "cpp_public_count": 15,
+      "missing": [
+        "angle",
+        "deSerialize",
+        "deSerializeDouble",
+        "deSerializeFloat",
+        "dot3",
+        "maxDot",
+        "minDot",
+        "safeNormalize",
+        "serializeDouble",
+        "serializeFloat",
+        "setW"
+      ]
+    },
+    {
+      "interface": "btConvexShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btConvexShape.h",
+      "exported_count": 11,
+      "cpp_public_count": 14,
+      "missing": [
+        "batchedUnitVectorGetSupportingVertexWithoutMargin",
+        "getAabb",
+        "getAabbNonVirtual",
+        "getAabbSlow",
+        "getMarginNonVirtual",
+        "getNumPreferredPenetrationDirections",
+        "getPreferredPenetrationDirection",
+        "localGetSupportVertexNonVirtual",
+        "localGetSupportingVertex",
+        "project"
+      ]
+    },
+    {
+      "interface": "btConvexTriangleMeshShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btConvexTriangleMeshShape.h",
+      "exported_count": 12,
+      "cpp_public_count": 12,
+      "missing": [
+        "batchedUnitVectorGetSupportingVertexWithoutMargin",
+        "calculatePrincipalAxisTransform",
+        "getEdge",
+        "getName",
+        "getNumEdges",
+        "getNumPlanes",
+        "getPlane",
+        "getVertex",
+        "isInside",
+        "localGetSupportingVertexWithoutMargin"
+      ]
+    },
+    {
+      "interface": "btDynamicsWorld",
+      "header": "bullet\\src\\BulletDynamics\\Dynamics\\btDynamicsWorld.h",
+      "exported_count": 24,
+      "cpp_public_count": 13,
+      "missing": [
+        "addConstraint",
+        "addRigidBody",
+        "clearForces",
+        "getConstraintSolver",
+        "getGravity",
+        "getNumConstraints",
+        "removeRigidBody",
+        "setConstraintSolver",
+        "setGravity",
+        "synchronizeMotionStates"
+      ]
+    },
+    {
+      "interface": "btBroadphaseInterface",
+      "header": "bullet\\src\\BulletCollision\\BroadphaseCollision\\btBroadphaseInterface.h",
+      "exported_count": 1,
+      "cpp_public_count": 10,
+      "missing": [
+        "aabbTest",
+        "calculateOverlappingPairs",
+        "destroyProxy",
+        "getAabb",
+        "getBroadphaseAabb",
+        "printStats",
+        "rayTest",
+        "resetPool",
+        "setAabb"
+      ]
+    },
+    {
+      "interface": "btOverlappingPairCache",
+      "header": "bullet\\src\\BulletCollision\\BroadphaseCollision\\btOverlappingPairCache.h",
+      "exported_count": 2,
+      "cpp_public_count": 11,
+      "missing": [
+        "cleanOverlappingPair",
+        "cleanProxyFromPairs",
+        "findPair",
+        "getOverlappingPairArray",
+        "getOverlappingPairArrayPtr",
+        "hasDeferredRemoval",
+        "processAllOverlappingPairs",
+        "setOverlapFilterCallback",
+        "sortOverlappingPairs"
+      ]
+    },
+    {
+      "interface": "btDefaultSoftBodySolver",
+      "header": "bullet\\src\\BulletSoftBody\\btDefaultSoftBodySolver.h",
+      "exported_count": 1,
+      "cpp_public_count": 8,
+      "missing": [
+        "copyBackToSoftBodies",
+        "copySoftBodyToVertexBuffer",
+        "getSolverType",
+        "optimize",
+        "predictMotion",
+        "processCollision",
+        "solveConstraints",
+        "updateSoftBodies"
+      ]
+    },
+    {
+      "interface": "btPoint2PointConstraint",
+      "header": "bullet\\src\\BulletDynamics\\ConstraintSolver\\btPoint2PointConstraint.h",
+      "exported_count": 19,
+      "cpp_public_count": 10,
+      "missing": [
+        "buildJacobian",
+        "calculateSerializeBufferSize",
+        "getInfo1",
+        "getInfo1NonVirtual",
+        "getInfo2",
+        "getInfo2NonVirtual",
+        "serialize",
+        "updateRHS"
+      ]
+    },
+    {
+      "interface": "btSoftBodyHelpers",
+      "header": "bullet\\src\\BulletSoftBody\\btSoftBodyHelpers.h",
+      "exported_count": 7,
+      "cpp_public_count": 14,
+      "missing": [
+        "CalculateUV",
+        "CreateFromTetGenData",
+        "Draw",
+        "DrawClusterTree",
+        "DrawFaceTree",
+        "DrawFrame",
+        "DrawInfos",
+        "DrawNodeTree"
+      ]
+    },
+    {
+      "interface": "btSoftBodySolver",
+      "header": "bullet\\src\\BulletSoftBody\\btSoftBodySolvers.h",
+      "exported_count": 0,
+      "cpp_public_count": 8,
+      "missing": [
+        "checkInitialized",
+        "copyBackToSoftBodies",
+        "optimize",
+        "predictMotion",
+        "processCollision",
+        "setNumberOfPositionIterations",
+        "solveConstraints",
+        "updateSoftBodies"
+      ]
+    },
+    {
+      "interface": "btTypedConstraint",
+      "header": "bullet\\src\\BulletDynamics\\ConstraintSolver\\btTypedConstraint.h",
+      "exported_count": 13,
+      "cpp_public_count": 10,
+      "missing": [
+        "calculateSerializeBufferSize",
+        "getFixedBody",
+        "getInfo2",
+        "getOverrideNumSolverIterations",
+        "getRigidBodyA",
+        "internalSetAppliedImpulse",
+        "serialize",
+        "setupSolverConstraint"
+      ]
+    },
+    {
+      "interface": "btCollisionShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btCollisionShape.h",
+      "exported_count": 11,
+      "cpp_public_count": 12,
+      "missing": [
+        "calculateTemporalAabb",
+        "getBoundingSphere",
+        "getContactBreakingThreshold",
+        "getName",
+        "isPolyhedral",
+        "serialize",
+        "serializeSingleShape"
+      ]
+    },
+    {
+      "interface": "btConeShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btConeShape.h",
+      "exported_count": 12,
+      "cpp_public_count": 7,
+      "missing": [
+        "batchedUnitVectorGetSupportingVertexWithoutMargin",
+        "calculateSerializeBufferSize",
+        "getConeUpIndex",
+        "getRadius",
+        "localGetSupportingVertex",
+        "localGetSupportingVertexWithoutMargin",
+        "serialize"
+      ]
+    },
+    {
+      "interface": "btRigidBody",
+      "header": "bullet\\src\\BulletDynamics\\Dynamics\\btRigidBody.h",
+      "exported_count": 87,
+      "cpp_public_count": 24,
+      "missing": [
+        "calculateSerializeBufferSize",
+        "computeImpulseDenominator",
+        "getConstraintRef",
+        "proceedToTransform",
+        "saveKinematicState",
+        "serialize",
+        "serializeSingleObject"
+      ]
+    },
+    {
+      "interface": "btCollisionWorld",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionWorld.h",
+      "exported_count": 20,
+      "cpp_public_count": 17,
+      "missing": [
+        "objectQuerySingle",
+        "objectQuerySingleInternal",
+        "performDiscreteCollisionDetection",
+        "rayTestSingle",
+        "rayTestSingleInternal"
+      ]
+    },
+    {
+      "interface": "btCompoundShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btCompoundShape.h",
+      "exported_count": 18,
+      "cpp_public_count": 12,
+      "missing": [
+        "calculatePrincipalAxisTransform",
+        "getChildList",
+        "getUpdateRevision",
+        "recalculateLocalAabb",
+        "serialize"
+      ]
+    },
+    {
+      "interface": "btCylinderShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btCylinderShape.h",
+      "exported_count": 12,
+      "cpp_public_count": 7,
+      "missing": [
+        "batchedUnitVectorGetSupportingVertexWithoutMargin",
+        "getAabb",
+        "getHalfExtentsWithMargin",
+        "localGetSupportingVertexWithoutMargin",
+        "serialize"
+      ]
+    },
+    {
+      "interface": "btSequentialImpulseConstraintSolver",
+      "header": "bullet\\src\\BulletDynamics\\ConstraintSolver\\btSequentialImpulseConstraintSolver.h",
+      "exported_count": 1,
+      "cpp_public_count": 5,
+      "missing": [
+        "btRand2",
+        "btRandInt2",
+        "reset",
+        "setRandSeed",
+        "solveGroup"
+      ]
+    },
+    {
+      "interface": "btTransform",
+      "header": "bullet\\src\\LinearMath\\btTransform.h",
+      "exported_count": 14,
+      "cpp_public_count": 6,
+      "missing": [
+        "deSerialize",
+        "deSerializeDouble",
+        "deSerializeFloat",
+        "getIdentity",
+        "serializeFloat"
+      ]
+    },
+    {
+      "interface": "btTriangleMeshShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btTriangleMeshShape.h",
+      "exported_count": 11,
+      "cpp_public_count": 8,
+      "missing": [
+        "getAabb",
+        "getMeshInterface",
+        "localGetSupportingVertex",
+        "localGetSupportingVertexWithoutMargin",
+        "processAllTriangles"
+      ]
+    },
+    {
+      "interface": "btCollisionObject",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionObject.h",
+      "exported_count": 34,
+      "cpp_public_count": 7,
+      "missing": [
+        "mergesSimulationIslands",
+        "serialize",
+        "serializeSingleObject",
+        "setDeactivationTime"
+      ]
+    },
+    {
+      "interface": "btGeneric6DofSpringConstraint",
+      "header": "bullet\\src\\BulletDynamics\\ConstraintSolver\\btGeneric6DofSpringConstraint.h",
+      "exported_count": 24,
+      "cpp_public_count": 8,
+      "missing": [
+        "calculateSerializeBufferSize",
+        "getInfo2",
+        "serialize",
+        "setAxis"
+      ]
+    },
+    {
+      "interface": "btGhostObject",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btGhostObject.h",
+      "exported_count": 37,
+      "cpp_public_count": 5,
+      "missing": [
+        "addOverlappingObjectInternal",
+        "convexSweepTest",
+        "rayTest",
+        "removeOverlappingObjectInternal"
+      ]
+    },
+    {
+      "interface": "btMultiSphereShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btMultiSphereShape.h",
+      "exported_count": 12,
+      "cpp_public_count": 5,
+      "missing": [
+        "batchedUnitVectorGetSupportingVertexWithoutMargin",
+        "getSphereCount",
+        "localGetSupportingVertexWithoutMargin",
+        "serialize"
+      ]
+    },
+    {
+      "interface": "btPersistentManifold",
+      "header": "bullet\\src\\BulletCollision\\NarrowPhaseCollision\\btPersistentManifold.h",
+      "exported_count": 5,
+      "cpp_public_count": 4,
+      "missing": [
+        "addManifoldPoint",
+        "clearManifold",
+        "getContactProcessingThreshold",
+        "removeContactPoint"
+      ]
+    },
+    {
+      "interface": "btSphereShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btSphereShape.h",
+      "exported_count": 12,
+      "cpp_public_count": 5,
+      "missing": [
+        "batchedUnitVectorGetSupportingVertexWithoutMargin",
+        "getAabb",
+        "getRadius",
+        "localGetSupportingVertexWithoutMargin"
+      ]
+    },
+    {
+      "interface": "btStaticPlaneShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btStaticPlaneShape.h",
+      "exported_count": 12,
+      "cpp_public_count": 7,
+      "missing": [
+        "getAabb",
+        "getPlaneNormal",
+        "processAllTriangles",
+        "serialize"
+      ]
+    },
+    {
+      "interface": "btTriangleMesh",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btTriangleMesh.h",
+      "exported_count": 6,
+      "cpp_public_count": 6,
+      "missing": [
+        "getNumTriangles",
+        "getUse32bitIndices",
+        "preallocateIndices",
+        "preallocateVertices"
+      ]
+    },
+    {
+      "interface": "btCapsuleShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btCapsuleShape.h",
+      "exported_count": 15,
+      "cpp_public_count": 5,
+      "missing": [
+        "batchedUnitVectorGetSupportingVertexWithoutMargin",
+        "localGetSupportingVertexWithoutMargin",
+        "serialize"
+      ]
+    },
+    {
+      "interface": "btCollisionAlgorithm",
+      "header": "bullet\\src\\BulletCollision\\BroadphaseCollision\\btCollisionAlgorithm.h",
+      "exported_count": 0,
+      "cpp_public_count": 3,
+      "missing": [
+        "calculateTimeOfImpact",
+        "getAllContactManifolds",
+        "processCollision"
+      ]
+    },
+    {
+      "interface": "btConvexPolyhedron",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btConvexPolyhedron.h",
+      "exported_count": 2,
+      "cpp_public_count": 3,
+      "missing": [
+        "initialize",
+        "project",
+        "testContainment"
+      ]
+    },
+    {
+      "interface": "btCylinderShapeX",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btCylinderShape.h",
+      "exported_count": 13,
+      "cpp_public_count": 3,
+      "missing": [
+        "batchedUnitVectorGetSupportingVertexWithoutMargin",
+        "getName",
+        "localGetSupportingVertexWithoutMargin"
+      ]
+    },
+    {
+      "interface": "btCylinderShapeZ",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btCylinderShape.h",
+      "exported_count": 13,
+      "cpp_public_count": 3,
+      "missing": [
+        "batchedUnitVectorGetSupportingVertexWithoutMargin",
+        "getName",
+        "localGetSupportingVertexWithoutMargin"
+      ]
+    },
+    {
+      "interface": "btDefaultCollisionConfiguration",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btDefaultCollisionConfiguration.h",
+      "exported_count": 1,
+      "cpp_public_count": 3,
+      "missing": [
+        "getPersistentManifoldPool",
+        "setConvexConvexMultipointIterations",
+        "setPlaneConvexMultipointIterations"
+      ]
+    },
+    {
+      "interface": "btGImpactMeshShape",
+      "header": "bullet\\src\\BulletCollision\\Gimpact\\btGImpactShape.h",
+      "exported_count": 30,
+      "cpp_public_count": 5,
+      "missing": [
+        "processAllTriangles",
+        "processAllTrianglesRay",
+        "serialize"
+      ]
+    },
+    {
+      "interface": "btGImpactShapeInterface",
+      "header": "bullet\\src\\BulletCollision\\Gimpact\\btGImpactShape.h",
+      "exported_count": 25,
+      "cpp_public_count": 12,
+      "missing": [
+        "getBoxSet",
+        "lockChildShapes",
+        "rayTest"
+      ]
+    },
+    {
+      "interface": "btHeightfieldTerrainShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btHeightfieldTerrainShape.h",
+      "exported_count": 12,
+      "cpp_public_count": 6,
+      "missing": [
+        "getName",
+        "processAllTriangles",
+        "setUseDiamondSubdivision"
+      ]
+    },
+    {
+      "interface": "btPairCachingGhostObject",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btGhostObject.h",
+      "exported_count": 38,
+      "cpp_public_count": 3,
+      "missing": [
+        "addOverlappingObjectInternal",
+        "getOverlappingPairCache",
+        "removeOverlappingObjectInternal"
+      ]
+    },
+    {
+      "interface": "btScaledBvhTriangleMeshShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btScaledBvhTriangleMeshShape.h",
+      "exported_count": 13,
+      "cpp_public_count": 7,
+      "missing": [
+        "getAabb",
+        "processAllTriangles",
+        "serialize"
+      ]
+    },
+    {
+      "interface": "btSoftRigidDynamicsWorld",
+      "header": "bullet\\src\\BulletSoftBody\\btSoftRigidDynamicsWorld.h",
+      "exported_count": 42,
+      "cpp_public_count": 7,
+      "missing": [
+        "getDrawFlags",
+        "rayTestSingle",
+        "serialize"
+      ]
+    },
+    {
+      "interface": "btBoxShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btBoxShape.h",
+      "exported_count": 12,
+      "cpp_public_count": 4,
+      "missing": [
+        "getHalfExtentsWithMargin",
+        "getPlane"
+      ]
+    },
+    {
+      "interface": "btCollisionConfiguration",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionConfiguration.h",
+      "exported_count": 0,
+      "cpp_public_count": 2,
+      "missing": [
+        "getCollisionAlgorithmCreateFunc",
+        "getCollisionAlgorithmPool"
+      ]
+    },
+    {
+      "interface": "btConstraintSolver",
+      "header": "bullet\\src\\BulletDynamics\\ConstraintSolver\\btConstraintSolver.h",
+      "exported_count": 0,
+      "cpp_public_count": 2,
+      "missing": [
+        "allSolved",
+        "getSolverType"
+      ]
+    },
+    {
+      "interface": "btEmptyShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btEmptyShape.h",
+      "exported_count": 12,
+      "cpp_public_count": 3,
+      "missing": [
+        "getAabb",
+        "getName"
+      ]
+    },
+    {
+      "interface": "btFixedConstraint",
+      "header": "bullet\\src\\BulletDynamics\\ConstraintSolver\\btFixedConstraint.h",
+      "exported_count": 14,
+      "cpp_public_count": 3,
+      "missing": [
+        "getInfo1",
+        "getInfo2"
+      ]
+    },
+    {
+      "interface": "btGImpactMeshShapePart",
+      "header": "bullet\\src\\BulletCollision\\Gimpact\\btGImpactShape.h",
+      "exported_count": 30,
+      "cpp_public_count": 3,
+      "missing": [
+        "TrimeshPrimitiveManager",
+        "processAllTrianglesRay"
+      ]
+    },
+    {
+      "interface": "btOverlappingPairCallback",
+      "header": "bullet\\src\\BulletCollision\\BroadphaseCollision\\btOverlappingPairCallback.h",
+      "exported_count": 0,
+      "cpp_public_count": 2,
+      "missing": [
+        "removeOverlappingPair",
+        "removeOverlappingPairsContainingProxy"
+      ]
+    },
+    {
+      "interface": "btPrimitiveTriangle",
+      "header": "bullet\\src\\BulletCollision\\Gimpact\\btTriangleShapeEx.h",
+      "exported_count": 1,
+      "cpp_public_count": 2,
+      "missing": [
+        "find_triangle_collision_clip_method",
+        "get_edge_plane"
+      ]
+    },
+    {
+      "interface": "btShapeHull",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btShapeHull.h",
+      "exported_count": 4,
+      "cpp_public_count": 5,
+      "missing": [
+        "numIndices",
+        "numTriangles"
+      ]
+    },
+    {
+      "interface": "ClosestConvexResultCallback",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionWorld.h",
+      "exported_count": 10,
+      "cpp_public_count": 1,
+      "missing": [
+        "addSingleResult"
+      ]
+    },
+    {
+      "interface": "btActionInterface",
+      "header": "bullet\\src\\BulletDynamics\\Dynamics\\btActionInterface.h",
+      "exported_count": 1,
+      "cpp_public_count": 1,
+      "missing": [
+        "debugDraw"
+      ]
+    },
+    {
+      "interface": "btBroadphaseProxy",
+      "header": "bullet\\src\\BulletCollision\\BroadphaseCollision\\btBroadphaseProxy.h",
+      "exported_count": 2,
+      "cpp_public_count": 1,
+      "missing": [
+        "getUid"
+      ]
+    },
+    {
+      "interface": "btCapsuleShapeX",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btCapsuleShape.h",
+      "exported_count": 16,
+      "cpp_public_count": 1,
+      "missing": [
+        "getName"
+      ]
+    },
+    {
+      "interface": "btCapsuleShapeZ",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btCapsuleShape.h",
+      "exported_count": 16,
+      "cpp_public_count": 1,
+      "missing": [
+        "getName"
+      ]
+    },
+    {
+      "interface": "btConcaveShape",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btConcaveShape.h",
+      "exported_count": 11,
+      "cpp_public_count": 2,
+      "missing": [
+        "processAllTriangles"
+      ]
+    },
+    {
+      "interface": "btConeShapeX",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btConeShape.h",
+      "exported_count": 13,
+      "cpp_public_count": 1,
+      "missing": [
+        "getAnisotropicRollingFrictionDirection"
+      ]
+    },
+    {
+      "interface": "btConeShapeZ",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btConeShape.h",
+      "exported_count": 13,
+      "cpp_public_count": 1,
+      "missing": [
+        "getAnisotropicRollingFrictionDirection"
+      ]
+    },
+    {
+      "interface": "btGImpactCompoundShape",
+      "header": "bullet\\src\\BulletCollision\\Gimpact\\btGImpactShape.h",
+      "exported_count": 29,
+      "cpp_public_count": 2,
+      "missing": [
+        "CompoundPrimitiveManager"
+      ]
+    },
+    {
+      "interface": "btIDebugDraw",
+      "header": "bullet\\src\\LinearMath\\btIDebugDraw.h",
+      "exported_count": 6,
+      "cpp_public_count": 6,
+      "missing": [
+        "drawAabb"
+      ]
+    },
+    {
+      "interface": "btKinematicCharacterController",
+      "header": "bullet\\src\\BulletDynamics\\Character\\btKinematicCharacterController.h",
+      "exported_count": 21,
+      "cpp_public_count": 19,
+      "missing": [
+        "reset"
+      ]
+    },
+    {
+      "interface": "btRaycastVehicle",
+      "header": "bullet\\src\\BulletDynamics\\Vehicle\\btRaycastVehicle.h",
+      "exported_count": 30,
+      "cpp_public_count": 20,
+      "missing": [
+        "btVehicleTuning"
+      ]
+    },
+    {
+      "interface": "btSoftBodyRigidBodyCollisionConfiguration",
+      "header": "bullet\\src\\BulletSoftBody\\btSoftBodyRigidBodyCollisionConfiguration.h",
+      "exported_count": 2,
+      "cpp_public_count": 1,
+      "missing": [
+        "getCollisionAlgorithmCreateFunc"
+      ]
+    },
+    {
+      "interface": "AllHitsRayResultCallback",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionWorld.h",
+      "exported_count": 14,
+      "cpp_public_count": 1,
+      "missing": []
+    },
+    {
+      "interface": "Anchor",
+      "header": "bullet\\src\\BulletSoftBody\\btSoftBody.h",
+      "exported_count": 7,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "ClosestRayResultCallback",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionWorld.h",
+      "exported_count": 12,
+      "cpp_public_count": 1,
+      "missing": []
+    },
+    {
+      "interface": "CompoundPrimitiveManager",
+      "header": "bullet\\src\\BulletCollision\\Gimpact\\btGImpactShape.h",
+      "exported_count": 5,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "Config",
+      "header": "bullet\\src\\BulletSoftBody\\btSoftBody.h",
+      "exported_count": 25,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "ContactResultCallback",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionWorld.h",
+      "exported_count": 1,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "ConvexResultCallback",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionWorld.h",
+      "exported_count": 4,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "Face",
+      "header": "bullet\\src\\BulletSoftBody\\btSoftBody.h",
+      "exported_count": 3,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "LocalRayResult",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionWorld.h",
+      "exported_count": 3,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "LocalShapeInfo",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionWorld.h",
+      "exported_count": 8,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "Material",
+      "header": "bullet\\src\\BulletSoftBody\\btSoftBody.h",
+      "exported_count": 4,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "Node",
+      "header": "bullet\\src\\BulletSoftBody\\btSoftBody.h",
+      "exported_count": 7,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "RayResultCallback",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionWorld.h",
+      "exported_count": 7,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "RaycastInfo",
+      "header": "bullet\\src\\BulletDynamics\\Vehicle\\btWheelInfo.h",
+      "exported_count": 8,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "TrimeshPrimitiveManager",
+      "header": "bullet\\src\\BulletCollision\\Gimpact\\btGImpactShape.h",
+      "exported_count": 21,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btAABB",
+      "header": "bullet\\src\\BulletCollision\\Gimpact\\btBoxCollision.h",
+      "exported_count": 4,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btActivatingCollisionAlgorithm",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btActivatingCollisionAlgorithm.h",
+      "exported_count": 0,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btAxisSweep3",
+      "header": "bullet\\src\\BulletCollision\\BroadphaseCollision\\btAxisSweep3.h",
+      "exported_count": 1,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btCollisionAlgorithmConstructionInfo",
+      "header": "bullet\\src\\BulletCollision\\BroadphaseCollision\\btCollisionAlgorithm.h",
+      "exported_count": 3,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btCollisionObjectWrapper",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btCollisionObjectWrapper.h",
+      "exported_count": 3,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btContactSolverInfo",
+      "header": "bullet\\src\\BulletDynamics\\ConstraintSolver\\btContactSolverInfo.h",
+      "exported_count": 3,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btDefaultCollisionConstructionInfo",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btDefaultCollisionConfiguration.h",
+      "exported_count": 1,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btDefaultMotionState",
+      "header": "bullet\\src\\LinearMath\\btDefaultMotionState.h",
+      "exported_count": 4,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btDefaultVehicleRaycaster",
+      "header": "bullet\\src\\BulletDynamics\\Vehicle\\btRaycastVehicle.h",
+      "exported_count": 2,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btDispatcherInfo",
+      "header": "bullet\\src\\BulletCollision\\BroadphaseCollision\\btDispatcher.h",
+      "exported_count": 11,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btFace",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btConvexPolyhedron.h",
+      "exported_count": 2,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btGImpactCollisionAlgorithm",
+      "header": "bullet\\src\\BulletCollision\\Gimpact\\btGImpactCollisionAlgorithm.h",
+      "exported_count": 2,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btGhostPairCallback",
+      "header": "bullet\\src\\BulletCollision\\CollisionDispatch\\btGhostObject.h",
+      "exported_count": 1,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btIndexedMesh",
+      "header": "bullet\\src\\BulletCollision\\CollisionShapes\\btTriangleIndexVertexArray.h",
+      "exported_count": 1,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btManifoldPoint",
+      "header": "bullet\\src\\BulletCollision\\NarrowPhaseCollision\\btManifoldPoint.h",
+      "exported_count": 10,
+      "cpp_public_count": 1,
+      "missing": []
+    },
+    {
+      "interface": "btMotionState",
+      "header": "bullet\\src\\LinearMath\\btMotionState.h",
+      "exported_count": 2,
+      "cpp_public_count": 1,
+      "missing": []
+    },
+    {
+      "interface": "btPrimitiveManagerBase",
+      "header": "bullet\\src\\BulletCollision\\Gimpact\\btGImpactBvh.h",
+      "exported_count": 4,
+      "cpp_public_count": 3,
+      "missing": []
+    },
+    {
+      "interface": "btQuaternion",
+      "header": "bullet\\src\\LinearMath\\btQuaternion.h",
+      "exported_count": 29,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btRigidBodyConstructionInfo",
+      "header": "bullet\\src\\BulletDynamics\\Dynamics\\btRigidBody.h",
+      "exported_count": 13,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btSoftBodyWorldInfo",
+      "header": "bullet\\src\\BulletSoftBody\\btSoftBody.h",
+      "exported_count": 9,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btTetrahedronShapeEx",
+      "header": "bullet\\src\\BulletCollision\\Gimpact\\btGImpactShape.h",
+      "exported_count": 2,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btTriangleShapeEx",
+      "header": "bullet\\src\\BulletCollision\\Gimpact\\btTriangleShapeEx.h",
+      "exported_count": 4,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btVector4",
+      "header": "bullet\\src\\LinearMath\\btVector3.h",
+      "exported_count": 30,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btVehicleRaycaster",
+      "header": "bullet\\src\\BulletDynamics\\Vehicle\\btVehicleRaycaster.h",
+      "exported_count": 1,
+      "cpp_public_count": 1,
+      "missing": []
+    },
+    {
+      "interface": "btVehicleRaycasterResult",
+      "header": "bullet\\src\\BulletDynamics\\Vehicle\\btVehicleRaycaster.h",
+      "exported_count": 3,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btVehicleTuning",
+      "header": "bullet\\src\\BulletDynamics\\Vehicle\\btRaycastVehicle.h",
+      "exported_count": 7,
+      "cpp_public_count": 0,
+      "missing": []
+    },
+    {
+      "interface": "btWheelInfo",
+      "header": "bullet\\src\\BulletDynamics\\Vehicle\\btWheelInfo.h",
+      "exported_count": 27,
+      "cpp_public_count": 1,
+      "missing": []
+    },
+    {
+      "interface": "btWheelInfoConstructionInfo",
+      "header": "bullet\\src\\BulletDynamics\\Vehicle\\btWheelInfo.h",
+      "exported_count": 12,
+      "cpp_public_count": 0,
+      "missing": []
+    }
+  ],
+  "missing_frequency": [
+    [
+      "serialize",
+      23
+    ],
+    [
+      "calculateSerializeBufferSize",
+      11
+    ],
+    [
+      "batchedUnitVectorGetSupportingVertexWithoutMargin",
+      10
+    ],
+    [
+      "getName",
+      10
+    ],
+    [
+      "localGetSupportingVertexWithoutMargin",
+      10
+    ],
+    [
+      "getAabb",
+      9
+    ],
+    [
+      "getInfo2",
+      8
+    ],
+    [
+      "processAllTriangles",
+      7
+    ],
+    [
+      "getInfo1",
+      6
+    ],
+    [
+      "rayTest",
+      5
+    ],
+    [
+      "getInfo1NonVirtual",
+      5
+    ],
+    [
+      "getInfo2NonVirtual",
+      5
+    ],
+    [
+      "getRigidBodyA",
+      4
+    ],
+    [
+      "updateRHS",
+      4
+    ],
+    [
+      "predictMotion",
+      3
+    ],
+    [
+      "solveConstraints",
+      3
+    ],
+    [
+      "buildJacobian",
+      3
+    ],
+    [
+      "optimize",
+      3
+    ],
+    [
+      "getPlane",
+      3
+    ],
+    [
+      "project",
+      3
+    ],
+    [
+      "clearManifold",
+      3
+    ],
+    [
+      "deSerialize",
+      3
+    ],
+    [
+      "deSerializeDouble",
+      3
+    ],
+    [
+      "deSerializeFloat",
+      3
+    ],
+    [
+      "serializeFloat",
+      3
+    ],
+    [
+      "localGetSupportingVertex",
+      3
+    ],
+    [
+      "processCollision",
+      3
+    ],
+    [
+      "getBFrame",
+      2
+    ],
+    [
+      "setFrames",
+      2
+    ],
+    [
+      "getUseFrameOffset",
+      2
+    ],
+    [
+      "setAxis",
+      2
+    ],
+    [
+      "aabbTest",
+      2
+    ],
+    [
+      "calculateOverlappingPairs",
+      2
+    ],
+    [
+      "destroyProxy",
+      2
+    ],
+    [
+      "getBroadphaseAabb",
+      2
+    ],
+    [
+      "getOverlappingPairCache",
+      2
+    ],
+    [
+      "printStats",
+      2
+    ],
+    [
+      "resetPool",
+      2
+    ],
+    [
+      "setAabb",
+      2
+    ],
+    [
+      "getConstraintSolver",
+      2
+    ],
+    [
+      "setConstraintSolver",
+      2
+    ],
+    [
+      "synchronizeMotionStates",
+      2
+    ],
+    [
+      "getEdge",
+      2
+    ],
+    [
+      "getNumEdges",
+      2
+    ],
+    [
+      "getNumPlanes",
+      2
+    ],
+    [
+      "getVertex",
+      2
+    ],
+    [
+      "isInside",
+      2
+    ],
+    [
+      "allocateCollisionAlgorithm",
+      2
+    ],
+    [
+      "dispatchAllCollisionPairs",
+      2
+    ],
+    [
+      "findAlgorithm",
+      2
+    ],
+    [
+      "freeCollisionAlgorithm",
+      2
+    ],
+    [
+      "getNewManifold",
+      2
+    ],
+    [
+      "needsCollision",
+      2
+    ],
+    [
+      "needsResponse",
+      2
+    ],
+    [
+      "releaseManifold",
+      2
+    ],
+    [
+      "preallocateIndices",
+      2
+    ],
+    [
+      "preallocateVertices",
+      2
+    ],
+    [
+      "calculatePrincipalAxisTransform",
+      2
+    ],
+    [
+      "copyBackToSoftBodies",
+      2
+    ],
+    [
+      "getSolverType",
+      2
+    ],
+    [
+      "updateSoftBodies",
+      2
+    ],
+    [
+      "getRadius",
+      2
+    ],
+    [
+      "serializeSingleObject",
+      2
+    ],
+    [
+      "rayTestSingle",
+      2
+    ],
+    [
+      "getHalfExtentsWithMargin",
+      2
+    ],
+    [
+      "reset",
+      2
+    ],
+    [
+      "addOverlappingObjectInternal",
+      2
+    ],
+    [
+      "removeOverlappingObjectInternal",
+      2
+    ],
+    [
+      "processAllTrianglesRay",
+      2
+    ],
+    [
+      "getCollisionAlgorithmCreateFunc",
+      2
+    ],
+    [
+      "getAnisotropicRollingFrictionDirection",
+      2
+    ],
+    [
+      "PSolve_Anchors",
+      1
+    ],
+    [
+      "PSolve_Links",
+      1
+    ],
+    [
+      "PSolve_RContacts",
+      1
+    ],
+    [
+      "PSolve_SContacts",
+      1
+    ],
+    [
+      "VSolve_Links",
+      1
+    ],
+    [
+      "addAeroForceToFace",
+      1
+    ],
+    [
+      "addVelocity",
+      1
+    ],
+    [
+      "appendAngularJoint",
+      1
+    ],
+    [
+      "appendLinearJoint",
+      1
+    ],
+    [
+      "appendNote",
+      1
+    ],
+    [
+      "applyClusters",
+      1
+    ],
+    [
+      "applyForces",
+      1
+    ],
+    [
+      "checkContact",
+      1
+    ],
+    [
+      "cleanupClusters",
+      1
+    ],
+    [
+      "clusterAImpulse",
+      1
+    ],
+    [
+      "clusterCom",
+      1
+    ],
+    [
+      "clusterCount",
+      1
+    ],
+    [
+      "clusterDAImpulse",
+      1
+    ],
+    [
+      "clusterDCImpulse",
+      1
+    ],
+    [
+      "clusterDImpulse",
+      1
+    ],
+    [
+      "clusterImpulse",
+      1
+    ],
+    [
+      "clusterVAImpulse",
+      1
+    ],
+    [
+      "clusterVImpulse",
+      1
+    ],
+    [
+      "clusterVelocity",
+      1
+    ],
+    [
+      "cutLink",
+      1
+    ],
+    [
+      "dampClusters",
+      1
+    ],
+    [
+      "defaultCollisionHandler",
+      1
+    ],
+    [
+      "evaluateCom",
+      1
+    ],
+    [
+      "getMass",
+      1
+    ],
+    [
+      "getSolver",
+      1
+    ],
+    [
+      "getVolume",
+      1
+    ],
+    [
+      "getWindVelocity",
+      1
+    ],
+    [
+      "getWorldInfo",
+      1
+    ],
+    [
+      "indicesToPointers",
+      1
+    ],
+    [
+      "initDefaults",
+      1
+    ],
+    [
+      "initializeClusters",
+      1
+    ],
+    [
+      "initializeFaceTree",
+      1
+    ],
+    [
+      "integrateMotion",
+      1
+    ],
+    [
+      "prepareClusters",
+      1
+    ],
+    [
+      "randomizeConstraints",
+      1
+    ],
+    [
+      "refine",
+      1
+    ],
+    [
+      "releaseCluster",
+      1
+    ],
+    [
+      "releaseClusters",
+      1
+    ],
+    [
+      "resetLinkRestLengths",
+      1
+    ],
+    [
+      "setPose",
+      1
+    ],
+    [
+      "setSoftBodySolver",
+      1
+    ],
+    [
+      "setSolver",
+      1
+    ],
+    [
+      "setTotalDensity",
+      1
+    ],
+    [
+      "setVelocity",
+      1
+    ],
+    [
+      "setVolumeDensity",
+      1
+    ],
+    [
+      "setVolumeMass",
+      1
+    ],
+    [
+      "setWindVelocity",
+      1
+    ],
+    [
+      "solveClusters",
+      1
+    ],
+    [
+      "solveCommonConstraints",
+      1
+    ],
+    [
+      "staticSolve",
+      1
+    ],
+    [
+      "updateArea",
+      1
+    ],
+    [
+      "updateBounds",
+      1
+    ],
+    [
+      "updateClusters",
+      1
+    ],
+    [
+      "updateConstants",
+      1
+    ],
+    [
+      "updateLinkConstants",
+      1
+    ],
+    [
+      "updateNormals",
+      1
+    ],
+    [
+      "updatePose",
+      1
+    ],
+    [
+      "GetPointForAngle",
+      1
+    ],
+    [
+      "calcAngleInfo2",
+      1
+    ],
+    [
+      "getFrameOffsetA",
+      1
+    ],
+    [
+      "getSolveTwistLimit",
+      1
+    ],
+    [
+      "getSwingSpan1",
+      1
+    ],
+    [
+      "solveConstraintObsolete",
+      1
+    ],
+    [
+      "calculateTransforms",
+      1
+    ],
+    [
+      "getAngle",
+      1
+    ],
+    [
+      "getAxis",
+      1
+    ],
+    [
+      "getCalculatedTransformA",
+      1
+    ],
+    [
+      "getRelativePivotPosition",
+      1
+    ],
+    [
+      "get_limit_motor_info2",
+      1
+    ],
+    [
+      "testAngularLimitMotor",
+      1
+    ],
+    [
+      "benchmark",
+      1
+    ],
+    [
+      "collide",
+      1
+    ],
+    [
+      "createProxy",
+      1
+    ],
+    [
+      "performDeferredRemoval",
+      1
+    ],
+    [
+      "setVelocityPrediction",
+      1
+    ],
+    [
+      "getAFrame",
+      1
+    ],
+    [
+      "getInfo2Internal",
+      1
+    ],
+    [
+      "getInfo2InternalUsingFrameOffset",
+      1
+    ],
+    [
+      "getSolveLimit",
+      1
+    ],
+    [
+      "testLimit",
+      1
+    ],
+    [
+      "addCharacter",
+      1
+    ],
+    [
+      "applyGravity",
+      1
+    ],
+    [
+      "debugDrawConstraint",
+      1
+    ],
+    [
+      "getSimulationIslandManager",
+      1
+    ],
+    [
+      "getWorldType",
+      1
+    ],
+    [
+      "removeCharacter",
+      1
+    ],
+    [
+      "removeVehicle",
+      1
+    ],
+    [
+      "setLatencyMotionStateInterpolation",
+      1
+    ],
+    [
+      "setNumTasks",
+      1
+    ],
+    [
+      "setSynchronizeAllMotionStates",
+      1
+    ],
+    [
+      "synchronizeSingleMotionState",
+      1
+    ],
+    [
+      "getUnscaledPoints",
+      1
+    ],
+    [
+      "buildOptimizedBvh",
+      1
+    ],
+    [
+      "getOptimizedBvh",
+      1
+    ],
+    [
+      "getOwnsBvh",
+      1
+    ],
+    [
+      "partialRefitTree",
+      1
+    ],
+    [
+      "performConvexcast",
+      1
+    ],
+    [
+      "refitTree",
+      1
+    ],
+    [
+      "serializeSingleBvh",
+      1
+    ],
+    [
+      "serializeSingleTriangleInfoMap",
+      1
+    ],
+    [
+      "usesQuantizedAabbCompression",
+      1
+    ],
+    [
+      "getCollisionConfiguration",
+      1
+    ],
+    [
+      "getDispatcherFlags",
+      1
+    ],
+    [
+      "setNearCallback",
+      1
+    ],
+    [
+      "getAncorInA",
+      1
+    ],
+    [
+      "getAncorInB",
+      1
+    ],
+    [
+      "testAngLimits",
+      1
+    ],
+    [
+      "testLinLimits",
+      1
+    ],
+    [
+      "getInternalManifoldPointer",
+      1
+    ],
+    [
+      "getInternalManifoldPool",
+      1
+    ],
+    [
+      "absolute",
+      1
+    ],
+    [
+      "adjoint",
+      1
+    ],
+    [
+      "getEulerZYX",
+      1
+    ],
+    [
+      "setFromOpenGLSubMatrix",
+      1
+    ],
+    [
+      "tdotx",
+      1
+    ],
+    [
+      "timesTranspose",
+      1
+    ],
+    [
+      "transposeTimes",
+      1
+    ],
+    [
+      "InternalProcessAllTriangles",
+      1
+    ],
+    [
+      "calculateAabbBruteForce",
+      1
+    ],
+    [
+      "getLockedReadOnlyVertexIndexBase",
+      1
+    ],
+    [
+      "getLockedVertexIndexBase",
+      1
+    ],
+    [
+      "getNumSubParts",
+      1
+    ],
+    [
+      "hasPremadeAabb",
+      1
+    ],
+    [
+      "unLockReadOnlyVertexBase",
+      1
+    ],
+    [
+      "unLockVertexBase",
+      1
+    ],
+    [
+      "angle",
+      1
+    ],
+    [
+      "dot3",
+      1
+    ],
+    [
+      "maxDot",
+      1
+    ],
+    [
+      "minDot",
+      1
+    ],
+    [
+      "safeNormalize",
+      1
+    ],
+    [
+      "serializeDouble",
+      1
+    ],
+    [
+      "setW",
+      1
+    ],
+    [
+      "getAabbNonVirtual",
+      1
+    ],
+    [
+      "getAabbSlow",
+      1
+    ],
+    [
+      "getMarginNonVirtual",
+      1
+    ],
+    [
+      "getNumPreferredPenetrationDirections",
+      1
+    ],
+    [
+      "getPreferredPenetrationDirection",
+      1
+    ],
+    [
+      "localGetSupportVertexNonVirtual",
+      1
+    ],
+    [
+      "addConstraint",
+      1
+    ],
+    [
+      "addRigidBody",
+      1
+    ],
+    [
+      "clearForces",
+      1
+    ],
+    [
+      "getGravity",
+      1
+    ],
+    [
+      "getNumConstraints",
+      1
+    ],
+    [
+      "removeRigidBody",
+      1
+    ],
+    [
+      "setGravity",
+      1
+    ],
+    [
+      "cleanOverlappingPair",
+      1
+    ],
+    [
+      "cleanProxyFromPairs",
+      1
+    ],
+    [
+      "findPair",
+      1
+    ],
+    [
+      "getOverlappingPairArray",
+      1
+    ],
+    [
+      "getOverlappingPairArrayPtr",
+      1
+    ],
+    [
+      "hasDeferredRemoval",
+      1
+    ],
+    [
+      "processAllOverlappingPairs",
+      1
+    ],
+    [
+      "setOverlapFilterCallback",
+      1
+    ],
+    [
+      "sortOverlappingPairs",
+      1
+    ],
+    [
+      "copySoftBodyToVertexBuffer",
+      1
+    ],
+    [
+      "CalculateUV",
+      1
+    ],
+    [
+      "CreateFromTetGenData",
+      1
+    ],
+    [
+      "Draw",
+      1
+    ],
+    [
+      "DrawClusterTree",
+      1
+    ],
+    [
+      "DrawFaceTree",
+      1
+    ],
+    [
+      "DrawFrame",
+      1
+    ],
+    [
+      "DrawInfos",
+      1
+    ],
+    [
+      "DrawNodeTree",
+      1
+    ],
+    [
+      "checkInitialized",
+      1
+    ],
+    [
+      "setNumberOfPositionIterations",
+      1
+    ],
+    [
+      "getFixedBody",
+      1
+    ],
+    [
+      "getOverrideNumSolverIterations",
+      1
+    ],
+    [
+      "internalSetAppliedImpulse",
+      1
+    ],
+    [
+      "setupSolverConstraint",
+      1
+    ],
+    [
+      "calculateTemporalAabb",
+      1
+    ],
+    [
+      "getBoundingSphere",
+      1
+    ],
+    [
+      "getContactBreakingThreshold",
+      1
+    ],
+    [
+      "isPolyhedral",
+      1
+    ],
+    [
+      "serializeSingleShape",
+      1
+    ],
+    [
+      "getConeUpIndex",
+      1
+    ],
+    [
+      "computeImpulseDenominator",
+      1
+    ],
+    [
+      "getConstraintRef",
+      1
+    ],
+    [
+      "proceedToTransform",
+      1
+    ],
+    [
+      "saveKinematicState",
+      1
+    ],
+    [
+      "objectQuerySingle",
+      1
+    ],
+    [
+      "objectQuerySingleInternal",
+      1
+    ],
+    [
+      "performDiscreteCollisionDetection",
+      1
+    ],
+    [
+      "rayTestSingleInternal",
+      1
+    ],
+    [
+      "getChildList",
+      1
+    ],
+    [
+      "getUpdateRevision",
+      1
+    ],
+    [
+      "recalculateLocalAabb",
+      1
+    ],
+    [
+      "btRand2",
+      1
+    ],
+    [
+      "btRandInt2",
+      1
+    ],
+    [
+      "setRandSeed",
+      1
+    ],
+    [
+      "solveGroup",
+      1
+    ],
+    [
+      "getIdentity",
+      1
+    ],
+    [
+      "getMeshInterface",
+      1
+    ],
+    [
+      "mergesSimulationIslands",
+      1
+    ],
+    [
+      "setDeactivationTime",
+      1
+    ],
+    [
+      "convexSweepTest",
+      1
+    ],
+    [
+      "getSphereCount",
+      1
+    ],
+    [
+      "addManifoldPoint",
+      1
+    ],
+    [
+      "getContactProcessingThreshold",
+      1
+    ],
+    [
+      "removeContactPoint",
+      1
+    ],
+    [
+      "getPlaneNormal",
+      1
+    ],
+    [
+      "getNumTriangles",
+      1
+    ],
+    [
+      "getUse32bitIndices",
+      1
+    ],
+    [
+      "calculateTimeOfImpact",
+      1
+    ],
+    [
+      "getAllContactManifolds",
+      1
+    ],
+    [
+      "initialize",
+      1
+    ],
+    [
+      "testContainment",
+      1
+    ],
+    [
+      "getPersistentManifoldPool",
+      1
+    ],
+    [
+      "setConvexConvexMultipointIterations",
+      1
+    ],
+    [
+      "setPlaneConvexMultipointIterations",
+      1
+    ],
+    [
+      "getBoxSet",
+      1
+    ],
+    [
+      "lockChildShapes",
+      1
+    ],
+    [
+      "setUseDiamondSubdivision",
+      1
+    ],
+    [
+      "getDrawFlags",
+      1
+    ],
+    [
+      "getCollisionAlgorithmPool",
+      1
+    ],
+    [
+      "allSolved",
+      1
+    ],
+    [
+      "TrimeshPrimitiveManager",
+      1
+    ],
+    [
+      "removeOverlappingPair",
+      1
+    ],
+    [
+      "removeOverlappingPairsContainingProxy",
+      1
+    ],
+    [
+      "find_triangle_collision_clip_method",
+      1
+    ],
+    [
+      "get_edge_plane",
+      1
+    ],
+    [
+      "numIndices",
+      1
+    ],
+    [
+      "numTriangles",
+      1
+    ],
+    [
+      "addSingleResult",
+      1
+    ],
+    [
+      "debugDraw",
+      1
+    ],
+    [
+      "getUid",
+      1
+    ],
+    [
+      "CompoundPrimitiveManager",
+      1
+    ],
+    [
+      "drawAabb",
+      1
+    ],
+    [
+      "btVehicleTuning",
+      1
+    ]
+  ]
+}
