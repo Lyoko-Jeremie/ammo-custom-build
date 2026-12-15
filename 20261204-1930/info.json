@@ -1,0 +1,73 @@
+{
+  "stage": "A+B+C+DNA",
+  "createdAt": "2026-12-04T19:30:00+08:00",
+  "ammoRepo": "p:\\ammo.js-kripken",
+  "ammoCommit": "c8779e60159d428f11ff1eb553dc9b6b6e2d317a",
+  "emsdk": "3.1.35",
+  "cmake": "4.3.1-msvc1",
+  "ninja": "1.13.2",
+  "closure": false,
+  "python": "e:\\Code\\emsdk\\python\\3.9.2-nuget_64bit\\python.exe",
+  "patches": [
+    "0001-rigidbody-inv-mass.patch",
+    "0002-a-b-c-complete.patch",
+    "0003-dna-api.patch"
+  ],
+  "artifacts": {
+    "ammo.js": {
+      "bytes": 2940201,
+      "sha256": "B44E8E96679B8A0BA6E5CD1DE908A8E61D694BCE92BB8E28033B94B139233696"
+    },
+    "ammo.wasm.js": {
+      "bytes": 1098370,
+      "sha256": "FB7FD3E62852380FB3C5EB68FF9275C971C9933F793D5D43921ED175F24ADD6C"
+    },
+    "ammo.wasm.wasm": {
+      "bytes": 896270,
+      "sha256": "A607E298F45A0F9B7D91DFE73C754028285D13446F6A3ED34E28F7861FC02838"
+    }
+  },
+  "bindings": {
+    "A": [
+      "btRigidBody.getInvMass",
+      "btRigidBody.getInvInertiaDiagLocal",
+      "btRigidBody.getInvInertiaTensorWorld"
+    ],
+    "B": [
+      "btVector3 math helpers",
+      "btQuaternion.slerp",
+      "btMatrix3x3 helpers",
+      "btTransform helpers",
+      "btRigidBody extra accessors",
+      "btCollisionShape helpers",
+      "btCollisionWorld helpers",
+      "btTypedConstraint helpers",
+      "btCollisionObjectArray"
+    ],
+    "C": [
+      "LocalRayResult",
+      "RayResultCallback.addSingleResult",
+      "ConcreteRayResultCallback",
+      "ConcreteContactResultCallback",
+      "setInternalTickCallback + addFunction/removeFunction"
+    ],
+    "DNA": [
+      "ammo_dna_writer_*",
+      "ammo_dna_reader_*",
+      "ammo_bvh_*",
+      "ammo_dna_alloc/free/version"
+    ]
+  },
+  "tests": {
+    "test-ammo.js": "ALL PASS",
+    "test-callbacks.js": "ALL CALLBACKS PASS",
+    "test-dna.js": "ALL DNA TESTS PASS (32)"
+  },
+  "knownLimits": [
+    "btHeightfieldTerrainShape 没有 serialize，DNA 不支持",
+    "SOFTBODY chunk 读回返回 0",
+    "DNA constraints 未导出（仅 shape/body/scene）",
+    "BVH buffer 必须 16 字节对齐且比 shape 活得更久",
+    "btConvexHullShape 读回后需手动 initializePolyhedralFeatures"
+  ]
+}
