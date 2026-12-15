@@ -1,0 +1,147 @@
+
+== ammo.js (asm.js) ==
+  -- 数学 --
+  [PASS] btVector3 无参构造 + setValue
+  [PASS] btVector3.length
+  [PASS] btVector3.length2
+  [PASS] btVector3.dot
+  [PASS] btVector3.distance
+  [PASS] btVector3.distance2
+  [PASS] btVector3.normalized/absolute/cross/lerp
+  [PASS] btVector3.setMin/setMax/isZero/fuzzyZero/triple/closestAxis
+  [PASS] btVector3.rotate/op_mul/op_add/op_sub
+  [PASS] btVector4 构造/w/setValue + 继承 btVector3
+  [PASS] btQuaternion 构造/setValue/setEuler/setEulerZYX/setRotation
+  [PASS] quaternion.dot
+  [PASS] quaternion.normalized.w
+  [PASS] quaternion.slerp.w
+  [PASS] quaternion.inverse.w
+  [PASS] quaternion.getAngle
+  [PASS] quaternion.getAngleShortestPath 为有限数
+  [PASS] quaternion.angle
+  [PASS] quaternion.angleShortestPath
+  [PASS] btQuaternion 归一化/点积/slerp/轴/逆/角度
+  [PASS] btQuaternion 运算符
+  [PASS] transform.getRotation.w
+  [PASS] btTransform 构造/identity/origin/rotation/basis
+  [PASS] btTransform mult/inverseTimes/inverse/invXform/op_mul
+  [PASS] btTransform.getOpenGLMatrix/setFromOpenGLMatrix/setBasis
+  -- 形状 --
+  [PASS] btBoxShape 基类方法
+  [PASS] btBoxShape.getAabb
+  [PASS] btSphereShape
+  [PASS] btCapsuleShape/X/Z
+  [PASS] btCylinderShape/X/Z
+  [PASS] btConeShape/X/Z
+  [PASS] btMultiSphereShape 单球
+  [PASS] btConvexHullShape 顶点/边/面/标量点
+  [PASS] btShapeHull
+  [PASS] btCompoundShape 增删/变换/版本
+  [PASS] btEmptyShape/btStaticPlaneShape
+  [PASS] btTriangleMesh 与 btBvhTriangleMeshShape
+  [PASS] btScaledBvhTriangleMeshShape/btConvexTriangleMeshShape
+  [PASS] btHeightfieldTerrainShape
+  [PASS] btTriangleShapeEx/btAABB/btTetrahedronShapeEx
+  -- 刚体 / 世界 --
+  [PASS] btDiscreteDynamicsWorld 构造与基本操作
+  [PASS] btRigidBody 构造与质量属性
+  [PASS] btRigidBody 力/冲量/速度/阻尼
+  [PASS] btRigidBody 变换/重力/额外接口
+  [PASS] btCollisionObject 标志/摩擦/变换/用户数据
+  [PASS] 世界 add/remove/stepSimulation
+  [PASS] 世界 rayTest/AllHits/convexSweep/contactTest
+  [PASS] 世界 contactPairTest + manifold
+  [PASS] btGhostObject / btPairCachingGhostObject
+  [PASS] btAxisSweep3 与世界换 broadphase
+  [PASS] btDispatcherInfo / btContactSolverInfo 属性
+  [PASS] btDefaultCollisionConstructionInfo / btConstraintSetting
+  -- 约束 --
+  [PASS] btPoint2PointConstraint 两种构造/枢轴/设置
+  [PASS] btTypedConstraint 基类方法
+  [PASS] btHingeConstraint 构造/角度/限位/马达
+  [PASS] btConeTwistConstraint 构造/限位/马达
+  [PASS] btGeneric6DofConstraint 构造/限位/帧
+  [PASS] btGeneric6DofSpringConstraint 弹簧
+  [PASS] btSliderConstraint/btFixedConstraint
+  [PASS] 世界 addConstraint/removeConstraint/getConstraint
+  -- 车辆 --
+  [PASS] btVehicleTuning / btDefaultVehicleRaycaster / btRaycastVehicle
+  [PASS] btWheelInfo / RaycastInfo 类型存在
+  -- GImpact --
+  [PASS] btGImpactMeshShape
+  [PASS] btGImpactCompoundShape
+  [PASS] btTetrahedronShapeEx 构造与 setVertices
+
+== ammo.wasm.js (wasm) ==
+  -- 数学 --
+  [PASS] btVector3 无参构造 + setValue
+  [PASS] btVector3.length
+  [PASS] btVector3.length2
+  [PASS] btVector3.dot
+  [PASS] btVector3.distance
+  [PASS] btVector3.distance2
+  [PASS] btVector3.normalized/absolute/cross/lerp
+  [PASS] btVector3.setMin/setMax/isZero/fuzzyZero/triple/closestAxis
+  [PASS] btVector3.rotate/op_mul/op_add/op_sub
+  [PASS] btVector4 构造/w/setValue + 继承 btVector3
+  [PASS] btQuaternion 构造/setValue/setEuler/setEulerZYX/setRotation
+  [PASS] quaternion.dot
+  [PASS] quaternion.normalized.w
+  [PASS] quaternion.slerp.w
+  [PASS] quaternion.inverse.w
+  [PASS] quaternion.getAngle
+  [PASS] quaternion.getAngleShortestPath 为有限数
+  [PASS] quaternion.angle
+  [PASS] quaternion.angleShortestPath
+  [PASS] btQuaternion 归一化/点积/slerp/轴/逆/角度
+  [PASS] btQuaternion 运算符
+  [PASS] transform.getRotation.w
+  [PASS] btTransform 构造/identity/origin/rotation/basis
+  [PASS] btTransform mult/inverseTimes/inverse/invXform/op_mul
+  [PASS] btTransform.getOpenGLMatrix/setFromOpenGLMatrix/setBasis
+  -- 形状 --
+  [PASS] btBoxShape 基类方法
+  [PASS] btBoxShape.getAabb
+  [PASS] btSphereShape
+  [PASS] btCapsuleShape/X/Z
+  [PASS] btCylinderShape/X/Z
+  [PASS] btConeShape/X/Z
+  [PASS] btMultiSphereShape 单球
+  [PASS] btConvexHullShape 顶点/边/面/标量点
+  [PASS] btShapeHull
+  [PASS] btCompoundShape 增删/变换/版本
+  [PASS] btEmptyShape/btStaticPlaneShape
+  [PASS] btTriangleMesh 与 btBvhTriangleMeshShape
+  [PASS] btScaledBvhTriangleMeshShape/btConvexTriangleMeshShape
+  [PASS] btHeightfieldTerrainShape
+  [PASS] btTriangleShapeEx/btAABB/btTetrahedronShapeEx
+  -- 刚体 / 世界 --
+  [PASS] btDiscreteDynamicsWorld 构造与基本操作
+  [PASS] btRigidBody 构造与质量属性
+  [PASS] btRigidBody 力/冲量/速度/阻尼
+  [PASS] btRigidBody 变换/重力/额外接口
+  [PASS] btCollisionObject 标志/摩擦/变换/用户数据
+  [PASS] 世界 add/remove/stepSimulation
+  [PASS] 世界 rayTest/AllHits/convexSweep/contactTest
+  [PASS] 世界 contactPairTest + manifold
+  [PASS] btGhostObject / btPairCachingGhostObject
+  [PASS] btAxisSweep3 与世界换 broadphase
+  [PASS] btDispatcherInfo / btContactSolverInfo 属性
+  [PASS] btDefaultCollisionConstructionInfo / btConstraintSetting
+  -- 约束 --
+  [PASS] btPoint2PointConstraint 两种构造/枢轴/设置
+  [PASS] btTypedConstraint 基类方法
+  [PASS] btHingeConstraint 构造/角度/限位/马达
+  [PASS] btConeTwistConstraint 构造/限位/马达
+  [PASS] btGeneric6DofConstraint 构造/限位/帧
+  [PASS] btGeneric6DofSpringConstraint 弹簧
+  [PASS] btSliderConstraint/btFixedConstraint
+  [PASS] 世界 addConstraint/removeConstraint/getConstraint
+  -- 车辆 --
+  [PASS] btVehicleTuning / btDefaultVehicleRaycaster / btRaycastVehicle
+  [PASS] btWheelInfo / RaycastInfo 类型存在
+  -- GImpact --
+  [PASS] btGImpactMeshShape
+  [PASS] btGImpactCompoundShape
+  [PASS] btTetrahedronShapeEx 构造与 setVertices
+ALL FULL TESTS PASS (130)

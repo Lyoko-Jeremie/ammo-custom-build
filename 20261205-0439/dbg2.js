@@ -1,0 +1,30 @@
+const A = require('./ammo.wasm.js');
+(async () => {
+  const a = await A();
+  console.log('addFunction', typeof a.addFunction, 'removeFunction', typeof a.removeFunction);
+  const config = new a.btDefaultCollisionConfiguration();
+  const dispatcher = new a.btCollisionDispatcher(config);
+  const bp = new a.btDbvtBroadphase();
+  const solver = new a.btSequentialImpulseConstraintSolver();
+  const world = new a.btDiscreteDynamicsWorld(dispatcher, bp, solver, config);
+  console.log('setContactAdded', typeof world.setContactAddedCallback, 'setProcessed', typeof world.setContactProcessedCallback);
+  console.log('gimpact static', Object.getOwnPropertyNames(a.btGImpactCollisionAlgorithm), typeof a.btGImpactCollisionAlgorithm.registerAlgorithm);
+  let added = 0;
+  const fn = a.addFunction(function () { added++; return 0; }, 'iiiiiiii');
+  console.log('fn ptr', fn);
+  world.setContactAddedCallback(fn);
+  const shape = new a.btBoxShape(new a.btVector3(1,1,1));
+  const inertia = new a.btVector3(0,0,0);
+  shape.calculateLocalInertia(1, inertia);
+  const mk = (x) => {
+    const t = new a.btTransform(); t.setIdentity(); t.setOrigin(new a.btVector3(x,0,0));
+    const m = new a.btDefaultMotionState(t);
+    const b = new a.btRigidBody(new a.btRigidBodyConstructionInfo(1, m, shape, inertia));
+    world.addRigidBody(b); return b;
+  };
+  mk(0); mk(1.5);
+  for (let i=0;i<5;i++) world.stepSimulation(1/60, 2);
+  console.log('added', added, 'manifolds', dispatcher.getNumManifolds());
+  world.setContactAddedCallback(0);
+  a.removeFunction(fn);
+})();

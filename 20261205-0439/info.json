@@ -1,0 +1,66 @@
+{
+  "stage": "A+B+C+DNA+constraints+getAabb-restore+P0-batch+constraint-extra",
+  "builtAt": "2026-12-07T19:23:00+08:00",
+  "ammoCommit": "1a1bbe425197b121117f8c30402eaa40d6498227",
+  "worktreeDirty": false,
+  "note": "在 getAabb-restore 基线上补 P0 批次：btTransform.invXform；btQuaternion.setEuler/getW/farthest/nearest；btCollisionShape.getName/isPolyhedral/getContactBreakingThreshold；btCompoundShape.getChildTransform/recalculateLocalAabb/getUpdateRevision；btConvexHullShape.getVertex/getEdge/getNumEdges/getNumPlanes/getNumPoints/getScaledPoint/isInside；btBvhTriangleMeshShape.getOwnsBvh/usesQuantizedAabbCompression/buildOptimizedBvh/refitTree/partialRefitTree；btDiscreteDynamicsWorld.getCollisionWorld/applyGravity/clearForces/setNumTasks/synchronizeMotionStates/setSynchronizeAllMotionStates/getSynchronizeAllMotionStates/getLatencyMotionStateInterpolation/addVehicle/removeVehicle/updateVehicles；btRigidBody.proceedToTransform/computeImpulseDenominator/getConstraintRef。 约束补充：btGeneric6DofConstraint.setFrameOffsetA/B + getFrameOffsetB；btGeneric6DofSpringConstraint.getStiffness/getDamping；btPoint2PointConstraint.m_setting 已确认为引用包装（无需 getSetting）。",
+  "patches": [
+    "0004-constraints.patch",
+    "0005-restore-getaabb.patch",
+    "0006-p0-batch.patch",
+    "0007-constraint-extra.patch"
+  ],
+  "toolchain": {
+    "emsdk": "3.1.35",
+    "emcc": "3.1.35 (a90c5abb489c516f59c0d16864d953d4bedd37da)",
+    "cmake": "4.3.1-msvc1",
+    "ninja": "1.13.2",
+    "closure": false
+  },
+  "dna": {
+    "header": "BULLETf_32_282",
+    "addressSize": 32,
+    "endianness": "little"
+  },
+  "artifacts": {
+    "ammo.js": {
+      "bytes": 3054186,
+      "sha256": "1FCC676F875B353FC3AC1BBDFDD84D3125FDF2BCCFF793031AC723436A42E35A"
+    },
+    "ammo.wasm.js": {
+      "bytes": 1193563,
+      "sha256": "4F66FA7BAB7F2935DF0CC4C68C65DEA06F29C24CBF7AAA2E34C7BF5B40203DCC"
+    },
+    "ammo.wasm.wasm": {
+      "bytes": 905155,
+      "sha256": "AF483276CAD72D4BA59EAAA325A43EB26288D6E575908501755C885E8D446B36"
+    }
+  },
+  "tests": {
+    "run-all.js": "ALL TEST SCRIPTS PASSED",
+    "test-dna.js": "ALL DNA TESTS PASS (50)",
+    "test-refargs.js": "ALL REFARGS PASS (6)",
+    "test-new-api.js": "ALL NEW API TESTS PASS (48)",
+    "test-full.js": "ALL FULL TESTS PASS (130)",
+    "test-softbody.js": "ALL SOFTBODY TESTS PASS (18)",
+    "test-misc.js": "ALL MISC TESTS PASS (18)",
+    "modules": [
+      "ammo.js (asm.js)",
+      "ammo.wasm.js (wasm)"
+    ],
+    "test-constraint-extra.js": "ALL CONSTRAINT EXTRA TESTS PASS (22)"
+  },
+  "limitations": [
+    "heightfield 没有 DNA serialize，读回会得到 0 个 shape（预期）",
+    "btConvexHullShape 读回只 addPoint，initializePolyhedralFeatures 需调用方手动补",
+    "constraint 读端支持 P2P/Hinge/ConeTwist/D6/D6Spring/Slider/Gear；Fixed/D6Spring2/Contact 无 case",
+    "reader 拥有反序列化对象，dispose 时必须早于它挂入的 world 的销毁",
+    "btTransform() 默认构造不初始化，必须显式 setIdentity()；否则 body.getAabb 等会得到 0",
+    "btGImpactCompoundShape.getChildAabb 需要先 addChildShape，否则越界",
+    "btConvexHullShape.getNumPlanes() 在 Bullet 2.82 恒返回 0；isInside() 是 btAssert(0)+return false（未实现），绑定保留但与 C++ 行为一致",
+    "btDiscreteDynamicsWorld.addVehicle/removeVehicle/updateVehicles 已绑定，但测试未覆盖（需要完整 btRaycastVehicle 构造）",
+    "btTypedConstraint.getAppliedLinearImpulse/getAppliedAngularImpulse 在 Bullet 2.82（及 3.25）只有注释、无实现；需要分向冲量时请用刚体速度变化近似",
+    "setFrameOffsetA/B 会立即调用 calculateTransforms()，运行时改挂点即可生效",
+    "btPoint2PointConstraint.m_setting 的 [Value] attribute 实际生成 wrapPointer 引用，可直接改 m_tau/m_damping/m_impulseClamp"
+  ]
+}

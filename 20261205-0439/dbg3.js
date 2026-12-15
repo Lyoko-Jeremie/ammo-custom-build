@@ -1,0 +1,21 @@
+const A = require('./ammo.wasm.js');
+(async () => {
+  const a = await A();
+  const cfg = new a.btDefaultCollisionConfiguration();
+  const d = new a.btCollisionDispatcher(cfg);
+  const w = new a.btDiscreteDynamicsWorld(d, new a.btDbvtBroadphase(), new a.btSequentialImpulseConstraintSolver(), cfg);
+  const shape = new a.btBoxShape(new a.btVector3(1,1,1));
+  const mk = (x) => { const t = new a.btTransform(); t.setIdentity(); t.setOrigin(new a.btVector3(x,0,0)); const b = new a.btRigidBody(new a.btRigidBodyConstructionInfo(0, new a.btDefaultMotionState(t), shape, new a.btVector3(0,0,0))); w.addRigidBody(b); return b; };
+  const b1 = mk(0), b2 = mk(1.5);
+  b1.setCollisionFlags(b1.getCollisionFlags() | 8);
+  let added = 0;
+  const fn = a.addFunction(function (cp, w0, p0, i0, w1, p1, i1) { added++; console.log('cb types', typeof w0, typeof cp, w0 && w0.getWorldTransform ? 'obj' : 'num'); return 0; }, 'iiiiiiii');
+  w.setContactAddedCallback(fn);
+  w.stepSimulation(1/60, 2);
+  console.log('added', added);
+  const cb = new a.ConcreteContactResultCallback();
+  cb.addSingleResult = function (cp, w0, p0, i0, w1, p1, i1) { console.log('pair types', typeof w0, w0 && w0.getWorldTransform ? 'obj' : 'num', typeof cp); return 0; };
+  w.contactPairTest(b1, b2, cb);
+  console.log('gimpact proto', Object.getOwnPropertyNames(a.btGImpactCollisionAlgorithm.prototype));
+  console.log('gimpact statics', typeof a._emscripten_bind_btGImpactCollisionAlgorithm_registerAlgorithm_1);
+})();
