@@ -1,0 +1,181 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1f3b092..d36bd19 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -45,7 +45,7 @@ set(EMCC_ARGS
+   -s ALLOW_TABLE_GROWTH=1
+   -s EXPORTED_FUNCTIONS=["_malloc"]
+   -s EXPORTED_RUNTIME_METHODS=["UTF8ToString"]
+-  -s EXTRA_EXPORTED_RUNTIME_METHODS=["addFunction"]
++  -s EXTRA_EXPORTED_RUNTIME_METHODS=["addFunction","removeFunction"]
+   -s EXPORT_NAME="Ammo"
+   -s MODULARIZE=1
+   -s NO_EXIT_RUNTIME=1
+diff --git a/ammo.idl b/ammo.idl
+index 8775a87..8a7ab24 100644
+--- a/ammo.idl
++++ b/ammo.idl
+@@ -35,6 +35,19 @@ interface btVector3 {
+   void normalize();
+   [Value] btVector3 rotate([Ref] btVector3 wAxis, float angle);
+   float dot([Ref] btVector3 v);
++  float length2();
++  float distance([Const, Ref] btVector3 v);
++  float distance2([Const, Ref] btVector3 v);
++  [Value] btVector3 normalized();
++  [Value] btVector3 absolute();
++  [Value] btVector3 cross([Const, Ref] btVector3 v);
++  [Value] btVector3 lerp([Const, Ref] btVector3 v, float t);
++  void setMin([Const, Ref] btVector3 v);
++  void setMax([Const, Ref] btVector3 v);
++  boolean isZero();
++  boolean fuzzyZero();
++  float triple([Const, Ref] btVector3 v1, [Const, Ref] btVector3 v2);
++  long closestAxis();
+   [Operator="*=", Ref] btVector3 op_mul(float x);
+   [Operator="+=", Ref] btVector3 op_add([Ref] btVector3 v);
+   [Operator="-=", Ref] btVector3 op_sub([Ref] btVector3 v);
+@@ -69,6 +82,7 @@ interface btQuaternion {
+   float length();
+   float dot([Ref] btQuaternion q);
+   [Value] btQuaternion normalized();
++  [Value] btQuaternion slerp([Const, Ref] btQuaternion q, float t);
+   [Value] btVector3 getAxis();
+   [Value] btQuaternion inverse();
+   float getAngle();
+@@ -87,6 +101,11 @@ interface btMatrix3x3 {
+   void setEulerZYX(float ex, float ey, float ez);
+   void getRotation([Ref] btQuaternion q);
+   [Value] btVector3 getRow(long y);
++  [Value] btVector3 getColumn(long i);
++  void setRotation([Const, Ref] btQuaternion q);
++  float determinant();
++  [Value] btMatrix3x3 transpose();
++  [Value] btMatrix3x3 inverse();
+ };
+ 
+ interface btTransform {
+@@ -100,6 +119,10 @@ interface btTransform {
+   [Value] btQuaternion getRotation();
+   [Ref] btMatrix3x3 getBasis();
+   void setFromOpenGLMatrix(float[] m);
++  void getOpenGLMatrix(float[] m);
++  void setBasis([Const, Ref] btMatrix3x3 basis);
++  void mult([Const, Ref] btTransform t1, [Const, Ref] btTransform t2);
++  [Value] btTransform inverseTimes([Const, Ref] btTransform t);
+   [Value] btTransform inverse();
+   [Operator="*=", Ref] btTransform op_mul([Ref] btTransform t);
+ };
+@@ -168,8 +191,16 @@ interface btCollisionObjectWrapper {
+   [Const] btCollisionShape getCollisionShape();
+ };
+ 
++[Prefix="btCollisionWorld::"]
++interface LocalRayResult {
++  [Const] attribute btCollisionObject m_collisionObject;
++  [Value] attribute btVector3 m_hitNormalLocal;
++  attribute float m_hitFraction;
++};
++
+ [Prefix="btCollisionWorld::"]
+ interface RayResultCallback {
++  float addSingleResult([Ref] LocalRayResult rayResult, boolean normalInWorldSpace);
+   // abstract base class, no constructor
+   boolean hasHit();
+   attribute short m_collisionFilterGroup;
+@@ -179,6 +210,12 @@ interface RayResultCallback {
+   attribute unsigned long m_flags;
+ };
+ 
++[JSImplementation="RayResultCallback"]
++interface ConcreteRayResultCallback {
++  void ConcreteRayResultCallback();
++  float addSingleResult([Ref] LocalRayResult rayResult, boolean normalInWorldSpace);
++};
++
+ [Prefix="btCollisionWorld::"]
+ interface ClosestRayResultCallback {
+   void ClosestRayResultCallback([Const, Ref] btVector3 from, [Const, Ref] btVector3 to);
+@@ -195,6 +232,11 @@ interface btConstCollisionObjectArray {
+   [Const] btCollisionObject at(long n);
+ };
+ 
++interface btCollisionObjectArray {
++  [Const] long size();
++  btCollisionObject at(long n);
++};
++
+ interface btScalarArray {
+   long size();
+   float at(long n);
+@@ -281,6 +323,12 @@ interface btCollisionShape {
+   void calculateLocalInertia(float mass, [Ref] btVector3 inertia);
+   void setMargin(float margin);
+   float getMargin();
++  [Const] float getAngularMotionDisc();
++  [Const] boolean isConvex();
++  [Const] boolean isConcave();
++  [Const] boolean isCompound();
++  [Const] boolean isInfinite();
++  [Const] long getShapeType();
+ };
+ 
+ interface btConvexShape {
+@@ -736,6 +784,9 @@ interface btRigidBody {
+   void applyImpulse([Const, Ref] btVector3 impulse, [Const, Ref] btVector3 rel_pos);
+   void applyCentralImpulse([Const, Ref] btVector3 impulse);
+   void updateInertiaTensor();
++  [Const] float getInvMass();
++  [Const, Ref] btVector3 getInvInertiaDiagLocal();
++  [Const, Ref] btMatrix3x3 getInvInertiaTensorWorld();
+   [Const, Ref] btVector3 getLinearVelocity();
+   [Const, Ref] btVector3 getAngularVelocity();
+   void setLinearVelocity([Const, Ref] btVector3 lin_vel);
+@@ -753,6 +804,20 @@ interface btRigidBody {
+   void clearForces();
+   void setFlags(long flags);
+   [Const] long getFlags();
++  [Const, Ref] btVector3 getCenterOfMassPosition();
++  [Value] btQuaternion getOrientation();
++  [Const, Ref] btVector3 getTotalForce();
++  [Const, Ref] btVector3 getTotalTorque();
++  void setInvInertiaDiagLocal([Const, Ref] btVector3 diagInvInertia);
++  [Value] btVector3 getVelocityInLocalPoint([Const, Ref] btVector3 rel_pos);
++  void translate([Const, Ref] btVector3 v);
++  [Const] long getNumConstraintRefs();
++  void addConstraintRef(btTypedConstraint c);
++  void removeConstraintRef(btTypedConstraint c);
++  [Value] btVector3 computeGyroscopicForce(float maxGyroscopicForce);
++  [Const] boolean isInWorld();
++  [Const] float getLinearSleepingThreshold();
++  [Const] float getAngularSleepingThreshold();
+ };
+ btRigidBody implements btCollisionObject;
+ 
+@@ -769,6 +834,14 @@ interface btTypedConstraint {
+   void setBreakingImpulseThreshold([Const] float threshold);
+   [Const] float getParam(long num, long axis);
+   void setParam(long num, float value, long axis);
++  [Const] long getConstraintType();
++  [Const] float getAppliedImpulse();
++  [Const] long getUserConstraintType();
++  void setUserConstraintType(long userConstraintType);
++  [Const] long getUserConstraintId();
++  void setUserConstraintId(long uid);
++  [Const] boolean isEnabled();
++  void setEnabled(boolean enabled);
+ };
+ 
+ enum btConstraintParams {
+@@ -907,6 +980,11 @@ interface btCollisionWorld {
+   btIDebugDraw getDebugDrawer();
+   void debugDrawWorld();
+   void debugDrawObject([Const, Ref] btTransform worldTransform, [Const] btCollisionShape shape, [Const, Ref] btVector3 color);
++  [Const] long getNumCollisionObjects();
++  [Ref] btCollisionObjectArray getCollisionObjectArray();
++  void updateAabbs();
++  void computeOverlappingPairs();
++  void setBroadphase(btBroadphaseInterface pairCache);
+ };
+ 
+ interface btContactSolverInfo {

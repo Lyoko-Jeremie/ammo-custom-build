@@ -1,0 +1,195 @@
+diff --git a/ammo.idl b/ammo.idl
+index 67a4f96..adf2933 100644
+--- a/ammo.idl
++++ b/ammo.idl
+@@ -85,6 +85,10 @@ interface btQuaternion {
+   [Value] btQuaternion slerp([Const, Ref] btQuaternion q, float t);
+   [Value] btVector3 getAxis();
+   [Value] btQuaternion inverse();
++  void setEuler(float yaw, float pitch, float roll);
++  [Const] float getW();
++  [Const, Value] btQuaternion farthest([Const, Ref] btQuaternion qd);
++  [Const, Value] btQuaternion nearest([Const, Ref] btQuaternion qd);
+   float getAngle();
+   float getAngleShortestPath();
+   float angle([Ref] btQuaternion q);
+@@ -124,6 +128,7 @@ interface btTransform {
+   void mult([Const, Ref] btTransform t1, [Const, Ref] btTransform t2);
+   [Value] btTransform inverseTimes([Const, Ref] btTransform t);
+   [Value] btTransform inverse();
++  [Const, Value] btVector3 invXform([Const, Ref] btVector3 inVec);
+   [Operator="*=", Ref] btTransform op_mul([Ref] btTransform t);
+ };
+ 
+@@ -329,6 +334,9 @@ interface btCollisionShape {
+   [Const] boolean isCompound();
+   [Const] boolean isInfinite();
+   [Const] long getShapeType();
++  [Const] DOMString getName();
++  [Const] boolean isPolyhedral();
++  [Const] float getContactBreakingThreshold(float defaultContactThresholdFactor);
+   void getAabb([Const, Ref] btTransform t, [Ref] btVector3 aabbMin, [Ref] btVector3 aabbMax);
+ };
+ 
+@@ -454,6 +462,13 @@ interface btConvexHullShape {
+   boolean initializePolyhedralFeatures(long shiftVerticesByMargin);
+   void recalcLocalAabb();
+   [Const] btConvexPolyhedron getConvexPolyhedron();
++  [Const] void getVertex(long index, [Ref] btVector3 vtx);
++  [Const] void getEdge(long index, [Ref] btVector3 pa, [Ref] btVector3 pb);
++  [Const] long getNumEdges();
++  [Const] long getNumPlanes();
++  [Const] long getNumPoints();
++  [Const, Value] btVector3 getScaledPoint(long index);
++  [Const] boolean isInside([Const, Ref] btVector3 pt, float tolerance);
+ };
+ btConvexHullShape implements btCollisionShape;
+ 
+@@ -472,6 +487,9 @@ interface btCompoundShape {
+   [Const] long getNumChildShapes();
+   btCollisionShape getChildShape(long index);
+   void updateChildTransform(long childIndex, [Const, Ref] btTransform newChildTransform, optional boolean shouldRecalculateLocalAabb);
++  [Const, Ref] btTransform getChildTransform(long index);
++  void recalculateLocalAabb();
++  [Const] long getUpdateRevision();
+   void setMargin(float margin);
+   float getMargin();
+ };
+@@ -528,6 +546,11 @@ btTriangleMeshShape implements btConcaveShape;
+ 
+ interface btBvhTriangleMeshShape {
+   void btBvhTriangleMeshShape(btStridingMeshInterface meshInterface, boolean useQuantizedAabbCompression, optional boolean buildBvh);
++  [Const] boolean getOwnsBvh();
++  [Const] boolean usesQuantizedAabbCompression();
++  void buildOptimizedBvh();
++  void refitTree([Const, Ref] btVector3 aabbMin, [Const, Ref] btVector3 aabbMax);
++  void partialRefitTree([Const, Ref] btVector3 aabbMin, [Const, Ref] btVector3 aabbMax);
+ };
+ btBvhTriangleMeshShape implements btTriangleMeshShape;
+ 
+@@ -800,6 +823,9 @@ interface btRigidBody {
+   void getAabb([Ref] btVector3 aabbMin, [Ref] btVector3 aabbMax);
+   void applyGravity();
+   [Const, Ref] btVector3 getGravity();
++  void proceedToTransform([Const, Ref] btTransform newTrans);
++  [Const] float computeImpulseDenominator([Const, Ref] btVector3 pos, [Const, Ref] btVector3 normal);
++  [Const] btTypedConstraint getConstraintRef(long index);
+   void setGravity([Const, Ref] btVector3 acceleration);
+   [Const] btBroadphaseProxy getBroadphaseProxy();
+   void clearForces();
+@@ -1017,6 +1043,18 @@ interface btDiscreteDynamicsWorld {
+   long getNumConstraints();
+   btTypedConstraint getConstraint(long index);
+ 
++  btCollisionWorld getCollisionWorld();
++  void applyGravity();
++  void clearForces();
++  void setNumTasks(long numTasks);
++  void synchronizeMotionStates();
++  void setSynchronizeAllMotionStates(boolean synchronizeAll);
++  [Const] boolean getSynchronizeAllMotionStates();
++  [Const] boolean getLatencyMotionStateInterpolation();
++  void addVehicle(btRaycastVehicle vehicle);
++  void removeVehicle(btRaycastVehicle vehicle);
++  void updateVehicles(float timeStep);
++
+   long stepSimulation(float timeStep, optional long maxSubSteps, optional float fixedTimeStep);
+ 
+ 	// Contact callback support
+diff --git a/types/ammo.d.ts b/types/ammo.d.ts
+index 15cdb24..6857b10 100644
+--- a/types/ammo.d.ts
++++ b/types/ammo.d.ts
+@@ -89,6 +89,10 @@ declare module Ammo {
+         slerp(q: btQuaternion, t: number): btQuaternion;
+         getAxis(): btVector3;
+         inverse(): btQuaternion;
++        setEuler(yaw: number, pitch: number, roll: number): void;
++        getW(): number;
++        farthest(qd: btQuaternion): btQuaternion;
++        nearest(qd: btQuaternion): btQuaternion;
+         getAngle(): number;
+         getAngleShortestPath(): number;
+         angle(q: btQuaternion): number;
+@@ -124,6 +128,7 @@ declare module Ammo {
+         mult(t1: btTransform, t2: btTransform): void;
+         inverseTimes(t: btTransform): btTransform;
+         inverse(): btTransform;
++        invXform(inVec: btVector3): btVector3;
+         op_mul(t: btTransform): btTransform;
+     }
+     class btMotionState {
+@@ -363,6 +368,9 @@ declare module Ammo {
+         isCompound(): boolean;
+         isInfinite(): boolean;
+         getShapeType(): number;
++        getName(): string;
++        isPolyhedral(): boolean;
++        getContactBreakingThreshold(defaultContactThresholdFactor: number): number;
+         getAabb(t: btTransform, aabbMin: btVector3, aabbMax: btVector3): void;
+     }
+     class btConvexShape extends btCollisionShape {
+@@ -462,6 +470,13 @@ declare module Ammo {
+         initializePolyhedralFeatures(shiftVerticesByMargin: number): boolean;
+         recalcLocalAabb(): void;
+         getConvexPolyhedron(): btConvexPolyhedron;
++        getVertex(index: number, vtx: btVector3): void;
++        getEdge(index: number, pa: btVector3, pb: btVector3): void;
++        getNumEdges(): number;
++        getNumPlanes(): number;
++        getNumPoints(): number;
++        getScaledPoint(index: number): btVector3;
++        isInside(pt: btVector3, tolerance: number): boolean;
+     }
+     class btShapeHull {
+         constructor(shape: btConvexShape);
+@@ -477,6 +492,9 @@ declare module Ammo {
+         getNumChildShapes(): number;
+         getChildShape(index: number): btCollisionShape;
+         updateChildTransform(childIndex: number, newChildTransform: btTransform, shouldRecalculateLocalAabb?: boolean): void;
++        getChildTransform(index: number): btTransform;
++        recalculateLocalAabb(): void;
++        getUpdateRevision(): number;
+         setMargin(margin: number): void;
+         getMargin(): number;
+     }
+@@ -512,6 +530,11 @@ declare module Ammo {
+     }
+     class btBvhTriangleMeshShape extends btTriangleMeshShape {
+         constructor(meshInterface: btStridingMeshInterface, useQuantizedAabbCompression: boolean, buildBvh?: boolean);
++        getOwnsBvh(): boolean;
++        usesQuantizedAabbCompression(): boolean;
++        buildOptimizedBvh(): void;
++        refitTree(aabbMin: btVector3, aabbMax: btVector3): void;
++        partialRefitTree(aabbMin: btVector3, aabbMax: btVector3): void;
+     }
+     class btScaledBvhTriangleMeshShape extends btConcaveShape {
+         constructor(childShape: btBvhTriangleMeshShape, localScaling: btVector3);
+@@ -779,6 +802,9 @@ declare module Ammo {
+         getAabb(aabbMin: btVector3, aabbMax: btVector3): void;
+         applyGravity(): void;
+         getGravity(): btVector3;
++        proceedToTransform(newTrans: btTransform): void;
++        computeImpulseDenominator(pos: btVector3, normal: btVector3): number;
++        getConstraintRef(index: number): btTypedConstraint;
+         setGravity(acceleration: btVector3): void;
+         getBroadphaseProxy(): btBroadphaseProxy;
+         clearForces(): void;
+@@ -987,6 +1013,17 @@ declare module Ammo {
+         removeConstraint(constraint: btTypedConstraint): void;
+         getNumConstraints(): number;
+         getConstraint(index: number): btTypedConstraint;
++        getCollisionWorld(): btCollisionWorld;
++        applyGravity(): void;
++        clearForces(): void;
++        setNumTasks(numTasks: number): void;
++        synchronizeMotionStates(): void;
++        setSynchronizeAllMotionStates(synchronizeAll: boolean): void;
++        getSynchronizeAllMotionStates(): boolean;
++        getLatencyMotionStateInterpolation(): boolean;
++        addVehicle(vehicle: btRaycastVehicle): void;
++        removeVehicle(vehicle: btRaycastVehicle): void;
++        updateVehicles(timeStep: number): void;
+         stepSimulation(timeStep: number, maxSubSteps?: number, fixedTimeStep?: number): number;
+         setContactAddedCallback(funcpointer: number): void;
+         setContactProcessedCallback(funcpointer: number): void;

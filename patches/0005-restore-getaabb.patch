@@ -1,0 +1,24 @@
+diff --git a/ammo.idl b/ammo.idl
+index 27bedef..67a4f96 100644
+--- a/ammo.idl
++++ b/ammo.idl
+@@ -329,6 +329,7 @@ interface btCollisionShape {
+   [Const] boolean isCompound();
+   [Const] boolean isInfinite();
+   [Const] long getShapeType();
++  void getAabb([Const, Ref] btTransform t, [Ref] btVector3 aabbMin, [Ref] btVector3 aabbMax);
+ };
+ 
+ interface btConvexShape {
+diff --git a/types/ammo.d.ts b/types/ammo.d.ts
+index 560fd54..15cdb24 100644
+--- a/types/ammo.d.ts
++++ b/types/ammo.d.ts
+@@ -363,6 +363,7 @@ declare module Ammo {
+         isCompound(): boolean;
+         isInfinite(): boolean;
+         getShapeType(): number;
++        getAabb(t: btTransform, aabbMin: btVector3, aabbMax: btVector3): void;
+     }
+     class btConvexShape extends btCollisionShape {
+     }

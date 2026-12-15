@@ -1,0 +1,191 @@
+diff --git a/bullet/src/BulletDynamics/ConstraintSolver/btSequentialImpulseConstraintSolver.cpp b/bullet/src/BulletDynamics/ConstraintSolver/btSequentialImpulseConstraintSolver.cpp
+index be93e35..8f58a2d 100644
+--- a/bullet/src/BulletDynamics/ConstraintSolver/btSequentialImpulseConstraintSolver.cpp
++++ b/bullet/src/BulletDynamics/ConstraintSolver/btSequentialImpulseConstraintSolver.cpp
+@@ -60,6 +60,12 @@ static inline __m128 btSimdDot3( __m128 vec0, __m128 vec1 )
+ // Project Gauss Seidel or the equivalent Sequential Impulse
+ void btSequentialImpulseConstraintSolver::resolveSingleConstraintRowGenericSIMD(btSolverBody& body1,btSolverBody& body2,const btSolverConstraint& c)
+ {
++	// 单向约束统一走标量路径，保证两端屏蔽逻辑一致
++	if (c.m_oneWayMode != 0)
++	{
++		resolveSingleConstraintRowGeneric(body1, body2, c);
++		return;
++	}
+ #ifdef USE_SIMD
+ 	__m128 cpAppliedImp = _mm_set1_ps(c.m_appliedImpulse);
+ 	__m128	lowerLimit1 = _mm_set1_ps(c.m_lowerLimit);
+@@ -95,8 +101,19 @@ void btSequentialImpulseConstraintSolver::resolveSingleConstraintRowGenericSIMD(
+  void btSequentialImpulseConstraintSolver::resolveSingleConstraintRowGeneric(btSolverBody& body1,btSolverBody& body2,const btSolverConstraint& c)
+ {
+ 	btScalar deltaImpulse = c.m_rhs-btScalar(c.m_appliedImpulse)*c.m_cfm;
+-	const btScalar deltaVel1Dotn	=	c.m_contactNormal1.dot(body1.internalGetDeltaLinearVelocity()) 	+ c.m_relpos1CrossNormal.dot(body1.internalGetDeltaAngularVelocity());
+-	const btScalar deltaVel2Dotn	=	c.m_contactNormal2.dot(body2.internalGetDeltaLinearVelocity())  + c.m_relpos2CrossNormal.dot(body2.internalGetDeltaAngularVelocity());
++	btScalar deltaVel1Dotn	=	c.m_contactNormal1.dot(body1.internalGetDeltaLinearVelocity()) 	+ c.m_relpos1CrossNormal.dot(body1.internalGetDeltaAngularVelocity());
++	btScalar deltaVel2Dotn	=	c.m_contactNormal2.dot(body2.internalGetDeltaLinearVelocity())  + c.m_relpos2CrossNormal.dot(body2.internalGetDeltaAngularVelocity());
++	const int oneWayMode = c.m_oneWayMode;
++	if (oneWayMode == 1)
++	{
++		// A→B：A 为驱动端，不读取 A 在本步求解中累积的速度增量
++		deltaVel1Dotn = btScalar(0);
++	}
++	else if (oneWayMode == 2)
++	{
++		// B→A：B 为驱动端，不读取 B 在本步求解中累积的速度增量
++		deltaVel2Dotn = btScalar(0);
++	}
+ 
+ //	const btScalar delta_rel_vel	=	deltaVel1Dotn-deltaVel2Dotn;
+ 	deltaImpulse	-=	deltaVel1Dotn*c.m_jacDiagABInv;
+@@ -118,8 +135,14 @@ void btSequentialImpulseConstraintSolver::resolveSingleConstraintRowGenericSIMD(
+ 		c.m_appliedImpulse = sum;
+ 	}
+ 
+-	body1.internalApplyImpulse(c.m_contactNormal1*body1.internalGetInvMass(),c.m_angularComponentA,deltaImpulse);
+-	body2.internalApplyImpulse(c.m_contactNormal2*body2.internalGetInvMass(),c.m_angularComponentB,deltaImpulse);
++	if (oneWayMode != 1)
++	{
++		body1.internalApplyImpulse(c.m_contactNormal1*body1.internalGetInvMass(),c.m_angularComponentA,deltaImpulse);
++	}
++	if (oneWayMode != 2)
++	{
++		body2.internalApplyImpulse(c.m_contactNormal2*body2.internalGetInvMass(),c.m_angularComponentB,deltaImpulse);
++	}
+ }
+ 
+  void btSequentialImpulseConstraintSolver::resolveSingleConstraintRowLowerLimitSIMD(btSolverBody& body1,btSolverBody& body2,const btSolverConstraint& c)
+@@ -1234,6 +1257,7 @@ btScalar btSequentialImpulseConstraintSolver::solveGroupCacheFriendlySetup(btCol
+ 						}
+ 
+ 						solverConstraint.m_originalContactPoint = constraint;
++						solverConstraint.m_oneWayMode = constraint->getOneWayMode();
+ 
+ 						{
+ 							const btVector3& ftorqueAxis1 = solverConstraint.m_relpos1CrossNormal;
+@@ -1250,10 +1274,18 @@ btScalar btSequentialImpulseConstraintSolver::solveGroupCacheFriendlySetup(btCol
+ 							btVector3 iMJlB = solverConstraint.m_contactNormal2*rbB.getInvMass();//sign of normal?
+ 							btVector3 iMJaB = rbB.getInvInertiaTensorWorld()*solverConstraint.m_relpos2CrossNormal;
+ 
+-							btScalar sum = iMJlA.dot(solverConstraint.m_contactNormal1);
+-							sum += iMJaA.dot(solverConstraint.m_relpos1CrossNormal);
+-							sum += iMJlB.dot(solverConstraint.m_contactNormal2);
+-							sum += iMJaB.dot(solverConstraint.m_relpos2CrossNormal);
++							const int oneWayMode = solverConstraint.m_oneWayMode;
++							btScalar sum = 0.f;
++							if (oneWayMode != 1)
++							{
++								sum += iMJlA.dot(solverConstraint.m_contactNormal1);
++								sum += iMJaA.dot(solverConstraint.m_relpos1CrossNormal);
++							}
++							if (oneWayMode != 2)
++							{
++								sum += iMJlB.dot(solverConstraint.m_contactNormal2);
++								sum += iMJaB.dot(solverConstraint.m_relpos2CrossNormal);
++							}
+ 							btScalar fsum = btFabs(sum);
+ 							btAssert(fsum > SIMD_EPSILON);
+ 							solverConstraint.m_jacDiagABInv = fsum>SIMD_EPSILON?btScalar(1.)/sum : 0.f;
+@@ -1663,10 +1695,17 @@ btScalar btSequentialImpulseConstraintSolver::solveGroupCacheFriendlyFinish(btCo
+ 		btJointFeedback* fb = constr->getJointFeedback();
+ 		if (fb)
+ 		{
+-			fb->m_appliedForceBodyA += solverConstr.m_contactNormal1*solverConstr.m_appliedImpulse*constr->getRigidBodyA().getLinearFactor()/infoGlobal.m_timeStep;
+-			fb->m_appliedForceBodyB += solverConstr.m_contactNormal2*solverConstr.m_appliedImpulse*constr->getRigidBodyB().getLinearFactor()/infoGlobal.m_timeStep;
+-			fb->m_appliedTorqueBodyA += solverConstr.m_relpos1CrossNormal* constr->getRigidBodyA().getAngularFactor()*solverConstr.m_appliedImpulse/infoGlobal.m_timeStep;
+-			fb->m_appliedTorqueBodyB += solverConstr.m_relpos2CrossNormal* constr->getRigidBodyB().getAngularFactor()*solverConstr.m_appliedImpulse/infoGlobal.m_timeStep; /*RGM ???? */
++			const int oneWayMode = solverConstr.m_oneWayMode;
++			if (oneWayMode != 1)
++			{
++				fb->m_appliedForceBodyA += solverConstr.m_contactNormal1*solverConstr.m_appliedImpulse*constr->getRigidBodyA().getLinearFactor()/infoGlobal.m_timeStep;
++				fb->m_appliedTorqueBodyA += solverConstr.m_relpos1CrossNormal* constr->getRigidBodyA().getAngularFactor()*solverConstr.m_appliedImpulse/infoGlobal.m_timeStep;
++			}
++			if (oneWayMode != 2)
++			{
++				fb->m_appliedForceBodyB += solverConstr.m_contactNormal2*solverConstr.m_appliedImpulse*constr->getRigidBodyB().getLinearFactor()/infoGlobal.m_timeStep;
++				fb->m_appliedTorqueBodyB += solverConstr.m_relpos2CrossNormal* constr->getRigidBodyB().getAngularFactor()*solverConstr.m_appliedImpulse/infoGlobal.m_timeStep; /*RGM ???? */
++			}
+ 			
+ 		}
+ 
+@@ -1736,4 +1775,3 @@ void	btSequentialImpulseConstraintSolver::reset()
+ 	m_btSeed2 = 0;
+ }
+ 
+-
+diff --git a/bullet/src/BulletDynamics/ConstraintSolver/btSolverConstraint.h b/bullet/src/BulletDynamics/ConstraintSolver/btSolverConstraint.h
+index 5515e6b..b92402b 100644
+--- a/bullet/src/BulletDynamics/ConstraintSolver/btSolverConstraint.h
++++ b/bullet/src/BulletDynamics/ConstraintSolver/btSolverConstraint.h
+@@ -62,6 +62,8 @@ ATTRIBUTE_ALIGNED16 (struct)	btSolverConstraint
+     int			m_frictionIndex;
+ 	int m_solverBodyIdA;
+ 	int m_solverBodyIdB;
++	// 单向约束模式：0 = 双向，1 = A→B（屏蔽 A 的惯量与冲量），2 = B→A（屏蔽 B 的惯量与冲量）
++	int m_oneWayMode;
+ 
+     
+ 	enum		btSolverConstraintType
+@@ -77,4 +79,3 @@ typedef btAlignedObjectArray<btSolverConstraint>	btConstraintArray;
+ #endif //BT_SOLVER_CONSTRAINT_H
+ 
+ 
+-
+diff --git a/bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.cpp b/bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.cpp
+index 27fdd9d..59a5290 100644
+--- a/bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.cpp
++++ b/bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.cpp
+@@ -29,6 +29,7 @@ m_breakingImpulseThreshold(SIMD_INFINITY),
+ m_isEnabled(true),
+ m_needsFeedback(false),
+ m_overrideNumSolverIterations(-1),
++m_oneWayMode(0),
+ m_rbA(rbA),
+ m_rbB(getFixedBody()),
+ m_appliedImpulse(btScalar(0.)),
+@@ -46,6 +47,7 @@ m_breakingImpulseThreshold(SIMD_INFINITY),
+ m_isEnabled(true),
+ m_needsFeedback(false),
+ m_overrideNumSolverIterations(-1),
++m_oneWayMode(0),
+ m_rbA(rbA),
+ m_rbB(rbB),
+ m_appliedImpulse(btScalar(0.)),
+diff --git a/bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h b/bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h
+index b58f984..018d9e5 100644
+--- a/bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h
++++ b/bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h
+@@ -87,6 +87,9 @@ ATTRIBUTE_ALIGNED16(class) btTypedConstraint : public btTypedObject
+ 	bool		m_isEnabled;
+ 	bool		m_needsFeedback;
+ 	int			m_overrideNumSolverIterations;
++	// 单向约束模式（仅对 btPoint2PointConstraint 生效）：
++	// 0 = 双向（默认，保持原有行为）；1 = A→B（仅约束/驱动 B，A 不受反力）；2 = B→A（仅约束/驱动 A，B 不受反力）
++	int			m_oneWayMode;
+ 
+ 
+ 	btTypedConstraint&	operator=(btTypedConstraint&	other)
+@@ -160,6 +163,24 @@ public:
+ 		return m_overrideNumSolverIterations;
+ 	}
+ 
++	///设置单向约束模式（仅对 btPoint2PointConstraint 生效，其它约束类型保持双向）
++	///mode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）
++	void setOneWayMode(int mode)
++	{
++		if (getConstraintType() != POINT2POINT_CONSTRAINT_TYPE)
++		{
++			m_oneWayMode = 0;
++			return;
++		}
++		m_oneWayMode = (mode == 1 || mode == 2) ? mode : 0;
++	}
++
++	///获取单向约束模式（0 = 双向，1 = A→B，2 = B→A）
++	int getOneWayMode() const
++	{
++		return m_oneWayMode;
++	}
++
+ 	///override the number of constraint solver iterations used to solve this constraint
+ 	///-1 will use the default number of iterations, as specified in SolverInfo.m_numIterations
+ 	void setOverrideNumSolverIterations(int overideNumIterations)

@@ -1,0 +1,14 @@
+diff --git a/ammo.idl b/ammo.idl
+index 8775a87..fa9d114 100644
+--- a/ammo.idl
++++ b/ammo.idl
+@@ -736,6 +736,9 @@ interface btRigidBody {
+   void applyImpulse([Const, Ref] btVector3 impulse, [Const, Ref] btVector3 rel_pos);
+   void applyCentralImpulse([Const, Ref] btVector3 impulse);
+   void updateInertiaTensor();
++  [Const] float getInvMass();
++  [Const, Ref] btVector3 getInvInertiaDiagLocal();
++  [Const, Ref] btMatrix3x3 getInvInertiaTensorWorld();
+   [Const, Ref] btVector3 getLinearVelocity();
+   [Const, Ref] btVector3 getAngularVelocity();
+   void setLinearVelocity([Const, Ref] btVector3 lin_vel);

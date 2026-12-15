@@ -1,0 +1,61 @@
+diff --git a/ammo.idl b/ammo.idl
+index adf2933..a29bcee 100644
+--- a/ammo.idl
++++ b/ammo.idl
+@@ -898,6 +898,9 @@ interface btGeneric6DofConstraint {
+   void setAngularLowerLimit([Const, Ref] btVector3 angularLower);
+   void setAngularUpperLimit([Const, Ref] btVector3 angularUpper);
+   [Const, Ref] btTransform getFrameOffsetA();
++  void setFrameOffsetA([Const, Ref] btTransform frameOffset);
++  void setFrameOffsetB([Const, Ref] btTransform frameOffset);
++  [Const, Ref] btTransform getFrameOffsetB();
+ };
+ btGeneric6DofConstraint implements btTypedConstraint;
+ 
+@@ -907,6 +910,8 @@ interface btGeneric6DofSpringConstraint {
+   void enableSpring(long index, boolean onOff);
+   void setStiffness(long index, float stiffness);
+   void setDamping(long index, float damping);
++  [Const] float getStiffness(long index);
++  [Const] float getDamping(long index);
+   void setEquilibriumPoint(long index, float val);
+   void setEquilibriumPoint(long index);
+   void setEquilibriumPoint();
+diff --git a/bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h b/bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h
+index 431a524..ef0246a 100644
+--- a/bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h
++++ b/bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h
+@@ -410,6 +410,20 @@ public:
+     	return m_frameInB;
+     }
+ 
++    ///set frame offset for body A and refresh cached transforms immediately
++    void setFrameOffsetA(const btTransform & frameOffset)
++    {
++        m_frameInA = frameOffset;
++        calculateTransforms();
++    }
++
++    ///set frame offset for body B and refresh cached transforms immediately
++    void setFrameOffsetB(const btTransform & frameOffset)
++    {
++        m_frameInB = frameOffset;
++        calculateTransforms();
++    }
++
+ 
+ 	//! performs Jacobian calculation, and also calculates angle differences and axis
+     virtual void	buildJacobian();
+diff --git a/bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h b/bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h
+index 1b2e0f6..6adee3c 100644
+--- a/bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h
++++ b/bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h
+@@ -59,6 +59,8 @@ public:
+ 	void enableSpring(int index, bool onOff);
+ 	void setStiffness(int index, btScalar stiffness);
+ 	void setDamping(int index, btScalar damping);
++    btScalar getStiffness(int index) const { return m_springStiffness[index]; }
++    btScalar getDamping(int index) const { return m_springDamping[index]; }
+ 	void setEquilibriumPoint(); // set the current constraint position/orientation as an equilibrium point for all DOF
+ 	void setEquilibriumPoint(int index);  // set the current constraint position/orientation as an equilibrium point for given DOF
+ 	void setEquilibriumPoint(int index, btScalar val);

@@ -1,0 +1,215 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 30eea3c..360a3f6 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -50,7 +50,7 @@ set(EMCC_ARGS
+   -O3
+   -s ALLOW_MEMORY_GROWTH=${ALLOW_MEMORY_GROWTH}
+   -s ALLOW_TABLE_GROWTH=1
+-  -s EXPORTED_FUNCTIONS=["_malloc","_ammo_dna_writer_create","_ammo_dna_writer_start","_ammo_dna_writer_write_shape","_ammo_dna_writer_write_body","_ammo_dna_writer_write_compound","_ammo_dna_writer_write_scene","_ammo_dna_writer_finish","_ammo_dna_writer_buffer","_ammo_dna_writer_size","_ammo_dna_writer_destroy","_ammo_dna_reader_create","_ammo_dna_reader_load","_ammo_dna_reader_num_shapes","_ammo_dna_reader_shape","_ammo_dna_reader_num_bodies","_ammo_dna_reader_body","_ammo_dna_reader_destroy","_ammo_bvh_size","_ammo_bvh_serialize","_ammo_bvh_deserialize","_ammo_bvh_from_shape","_ammo_bvh_to_shape","_ammo_dna_alloc","_ammo_dna_free","_ammo_dna_version"]
++  -s EXPORTED_FUNCTIONS=["_malloc","_ammo_dna_writer_create","_ammo_dna_writer_start","_ammo_dna_writer_write_shape","_ammo_dna_writer_write_body","_ammo_dna_writer_write_compound","_ammo_dna_writer_write_scene","_ammo_dna_writer_finish","_ammo_dna_writer_buffer","_ammo_dna_writer_size","_ammo_dna_writer_destroy","_ammo_dna_reader_create","_ammo_dna_reader_create_with_world","_ammo_dna_reader_load","_ammo_dna_reader_num_shapes","_ammo_dna_reader_shape","_ammo_dna_reader_num_bodies","_ammo_dna_reader_body","_ammo_dna_reader_num_constraints","_ammo_dna_reader_constraint","_ammo_dna_reader_destroy","_ammo_bvh_size","_ammo_bvh_serialize","_ammo_bvh_deserialize","_ammo_bvh_from_shape","_ammo_bvh_to_shape","_ammo_dna_alloc","_ammo_dna_free","_ammo_dna_version"]
+   -s EXPORTED_RUNTIME_METHODS=["UTF8ToString"]
+   -s EXTRA_EXPORTED_RUNTIME_METHODS=["addFunction","removeFunction"]
+   -s EXPORT_NAME="Ammo"
+diff --git a/ammo.idl b/ammo.idl
+index 8a7ab24..27bedef 100644
+--- a/ammo.idl
++++ b/ammo.idl
+@@ -1013,6 +1013,8 @@ interface btDiscreteDynamicsWorld {
+ 
+   void addConstraint(btTypedConstraint constraint, optional boolean disableCollisionsBetweenLinkedBodies);
+   void removeConstraint(btTypedConstraint constraint);
++  long getNumConstraints();
++  btTypedConstraint getConstraint(long index);
+ 
+   long stepSimulation(float timeStep, optional long maxSubSteps, optional float fixedTimeStep);
+ 
+diff --git a/ammo_dna_api.cpp b/ammo_dna_api.cpp
+index d04c72b..5c57db9 100644
+--- a/ammo_dna_api.cpp
++++ b/ammo_dna_api.cpp
+@@ -11,6 +11,7 @@
+ #include <vector>
+ 
+ #include "btBulletDynamicsCommon.h"
++#include "BulletDynamics/ConstraintSolver/btTypedConstraint.h"
+ #include "BulletCollision/CollisionShapes/btBvhTriangleMeshShape.h"
+ #include "BulletCollision/CollisionShapes/btOptimizedBvh.h"
+ #include "LinearMath/btSerializer.h"
+@@ -29,6 +30,8 @@ struct AmmoDnaWriter {
+ 
+ struct AmmoDnaReader {
+     btBulletWorldImporter* imp = nullptr;
++    // 非空时，load 会把 body/constraint 直接挂到这个 world
++    btDynamicsWorld* world = nullptr;
+     // loadFileFromMemory() 可能就地做 endian 转换，因此必须持有可写副本
+     std::vector<char> data;
+ };
+@@ -68,7 +71,7 @@ AMMO_DNA_EXPORT void ammo_dna_writer_write_compound(void* handle, void* shape) {
+     ((btCollisionShape*)shape)->serializeSingleShape(w->ser);
+ }
+ 
+-// flags: bit0 = 写 constraints（首版未实现，保留位）
++// flags: bit0 = 同时写 constraints（body 必须先写，constraint 用 rbA/rbB 引用它们）
+ AMMO_DNA_EXPORT void ammo_dna_writer_write_scene(void* handle, void* world, int flags) {
+     AmmoDnaWriter* w = (AmmoDnaWriter*)handle;
+     btDynamicsWorld* dw = (btDynamicsWorld*)world;
+@@ -79,7 +82,16 @@ AMMO_DNA_EXPORT void ammo_dna_writer_write_scene(void* handle, void* world, int
+         }
+         obj->serializeSingleObject(w->ser);
+     }
+-    (void)flags;
++    if (flags & 1) {
++        // btTypedConstraint 没有 serializeSingleObject，手动写 chunk
++        for (int i = 0; i < dw->getNumConstraints(); ++i) {
++            btTypedConstraint* c = dw->getConstraint(i);
++            int len = c->calculateSerializeBufferSize();
++            btChunk* chunk = w->ser->allocate(len, 1);
++            const char* type = c->serialize(chunk->m_oldPtr, w->ser);
++            w->ser->finalizeChunk(chunk, type, BT_CONSTRAINT_CODE, (void*)c);
++        }
++    }
+ }
+ 
+ AMMO_DNA_EXPORT int ammo_dna_writer_finish(void* handle) {
+@@ -112,6 +124,13 @@ AMMO_DNA_EXPORT void* ammo_dna_reader_create() {
+     return new AmmoDnaReader();
+ }
+ 
++// 读回时把 body / constraint 直接加入这个 world
++AMMO_DNA_EXPORT void* ammo_dna_reader_create_with_world(void* world) {
++    AmmoDnaReader* r = new AmmoDnaReader();
++    r->world = (btDynamicsWorld*)world;
++    return r;
++}
++
+ AMMO_DNA_EXPORT int ammo_dna_reader_load(void* handle, void* data, int len) {
+     AmmoDnaReader* r = (AmmoDnaReader*)handle;
+     if (r->imp) {
+@@ -120,7 +139,7 @@ AMMO_DNA_EXPORT int ammo_dna_reader_load(void* handle, void* data, int len) {
+         r->imp = nullptr;
+     }
+     r->data.assign((const char*)data, (const char*)data + len);
+-    r->imp = new btBulletWorldImporter(nullptr);
++    r->imp = new btBulletWorldImporter(r->world);
+     return r->imp->loadFileFromMemory(r->data.data(), len) ? 1 : 0;
+ }
+ 
+@@ -144,6 +163,16 @@ AMMO_DNA_EXPORT void* ammo_dna_reader_body(void* handle, int index) {
+     return r->imp ? r->imp->getRigidBodyByIndex(index) : nullptr;
+ }
+ 
++AMMO_DNA_EXPORT int ammo_dna_reader_num_constraints(void* handle) {
++    AmmoDnaReader* r = (AmmoDnaReader*)handle;
++    return r->imp ? r->imp->getNumConstraints() : 0;
++}
++
++AMMO_DNA_EXPORT void* ammo_dna_reader_constraint(void* handle, int index) {
++    AmmoDnaReader* r = (AmmoDnaReader*)handle;
++    return r->imp ? r->imp->getConstraintByIndex(index) : nullptr;
++}
++
+ AMMO_DNA_EXPORT void ammo_dna_reader_destroy(void* handle) {
+     AmmoDnaReader* r = (AmmoDnaReader*)handle;
+     if (r) {
+diff --git a/types/AmmoDna.ts b/types/AmmoDna.ts
+index aed61d7..669b9df 100644
+--- a/types/AmmoDna.ts
++++ b/types/AmmoDna.ts
+@@ -30,11 +30,14 @@ export interface AmmoDnaModule {
+   _ammo_dna_writer_destroy(handle: number): void;
+ 
+   _ammo_dna_reader_create(): number;
++  _ammo_dna_reader_create_with_world(world: number): number;
+   _ammo_dna_reader_load(handle: number, data: number, len: number): number;
+   _ammo_dna_reader_num_shapes(handle: number): number;
+   _ammo_dna_reader_shape(handle: number, index: number): number;
+   _ammo_dna_reader_num_bodies(handle: number): number;
+   _ammo_dna_reader_body(handle: number, index: number): number;
++  _ammo_dna_reader_num_constraints(handle: number): number;
++  _ammo_dna_reader_constraint(handle: number, index: number): number;
+   _ammo_dna_reader_destroy(handle: number): void;
+ 
+   _ammo_bvh_size(shape: number): number;
+@@ -85,7 +88,7 @@ export class AmmoDnaWriter {
+     return this;
+   }
+ 
+-  /** flags 目前保留，bit0 预留给 constraints。 */
++  /** flags bit0 = 同时写 constraints（要求 body 先写进同一 scene）。 */
+   writeScene(world: AmmoPtr, flags = 0): this {
+     this.ammo._ammo_dna_writer_write_scene(this.handle, world.ptr, flags);
+     return this;
+@@ -113,8 +116,14 @@ export class AmmoDnaWriter {
+ export class AmmoDnaReader {
+   private handle: number;
+ 
+-  constructor(private readonly ammo: AmmoDnaModule) {
+-    this.handle = ammo._ammo_dna_reader_create();
++  /**
++   * @param world 可选；传入时读回的 body / constraint 会自动加入该 world，
++   *              否则只创建对象，需调用方手动 addRigidBody / addConstraint。
++   */
++  constructor(private readonly ammo: AmmoDnaModule, world?: AmmoPtr) {
++    this.handle = world
++      ? ammo._ammo_dna_reader_create_with_world(world.ptr)
++      : ammo._ammo_dna_reader_create();
+     assertHandle(this.handle, 'reader_create');
+   }
+ 
+@@ -140,6 +149,10 @@ export class AmmoDnaReader {
+     return this.ammo._ammo_dna_reader_num_bodies(this.handle);
+   }
+ 
++  get numConstraints(): number {
++    return this.ammo._ammo_dna_reader_num_constraints(this.handle);
++  }
++
+   /** 返回 wasm 指针；调用方用 Ammo.wrapPointer(ptr, 具体类型) 包装。 */
+   shape(index: number): number {
+     return this.ammo._ammo_dna_reader_shape(this.handle, index);
+@@ -149,6 +162,10 @@ export class AmmoDnaReader {
+     return this.ammo._ammo_dna_reader_body(this.handle, index);
+   }
+ 
++  constraint(index: number): number {
++    return this.ammo._ammo_dna_reader_constraint(this.handle, index);
++  }
++
+   dispose(): void {
+     if (this.handle) {
+       this.ammo._ammo_dna_reader_destroy(this.handle);
+diff --git a/types/ammo-dna-native.d.ts b/types/ammo-dna-native.d.ts
+index dfcab30..efbbaaa 100644
+--- a/types/ammo-dna-native.d.ts
++++ b/types/ammo-dna-native.d.ts
+@@ -34,12 +34,16 @@ export interface AmmoDnaNative {
+ 
+   // ---- Reader ----------------------------------------------------------
+   _ammo_dna_reader_create(): number;
++  /** 读回时把 body / constraint 直接加入 world。 */
++  _ammo_dna_reader_create_with_world(world: number): number;
+   /** 返回 0 表示解析失败（文件损坏、版本不符、类型不支持）。 */
+   _ammo_dna_reader_load(handle: number, data: number, len: number): number;
+   _ammo_dna_reader_num_shapes(handle: number): number;
+   _ammo_dna_reader_shape(handle: number, index: number): number;
+   _ammo_dna_reader_num_bodies(handle: number): number;
+   _ammo_dna_reader_body(handle: number, index: number): number;
++  _ammo_dna_reader_num_constraints(handle: number): number;
++  _ammo_dna_reader_constraint(handle: number, index: number): number;
+   _ammo_dna_reader_destroy(handle: number): void;
+ 
+   // ---- BVH（原地序列化） ------------------------------------------------
+diff --git a/types/ammo.d.ts b/types/ammo.d.ts
+index ee426b1..560fd54 100644
+--- a/types/ammo.d.ts
++++ b/types/ammo.d.ts
+@@ -984,6 +984,8 @@ declare module Ammo {
+         removeRigidBody(body: btRigidBody): void;
+         addConstraint(constraint: btTypedConstraint, disableCollisionsBetweenLinkedBodies?: boolean): void;
+         removeConstraint(constraint: btTypedConstraint): void;
++        getNumConstraints(): number;
++        getConstraint(index: number): btTypedConstraint;
+         stepSimulation(timeStep: number, maxSubSteps?: number, fixedTimeStep?: number): number;
+         setContactAddedCallback(funcpointer: number): void;
+         setContactProcessedCallback(funcpointer: number): void;
