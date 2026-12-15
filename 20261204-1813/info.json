@@ -1,0 +1,40 @@
+{
+  "stage": "A+B+C",
+  "ammoCommit": "c8779e60159d428f11ff1eb553dc9b6b6e2d317a",
+  "emsdk": "3.1.35",
+  "cmake": "4.3.1-msvc1",
+  "ninja": "1.13.2",
+  "closure": false,
+  "patches": [
+    "0001-rigidbody-inv-mass.patch",
+    "0002-a-b-c-complete.patch"
+  ],
+  "files": [
+    {
+      "name": "ammo.js",
+      "bytes": 2676926,
+      "sha256": "ACEFCA4506216725486F4E9C5972D871DAB6DE8E7C484311C6E9A474393CBC25"
+    },
+    {
+      "name": "ammo.wasm.js",
+      "bytes": 1091021,
+      "sha256": "DF6136E1045B67940C0881459CAEA83EF6A109FBEA1280058C7693B9F06134C1"
+    },
+    {
+      "name": "ammo.wasm.wasm",
+      "bytes": 761823,
+      "sha256": "7090B64AC34783103A35652868791383D9E8FEEFE59BD95DD9CB54D2FD565894"
+    }
+  ],
+  "tests": {
+    "b": "node test-ammo.js -> ALL PASS (asm.js + wasm)",
+    "c": "node test-callbacks.js -> ALL CALLBACKS PASS (asm.js + wasm)"
+  },
+  "knownLimits": [
+    "btCollisionShape.getAabb 未导出：webidl_binder 对第三个 [Ref] 参数不生成 ptr 转换（binder bug）",
+    "btTypedConstraint.getRigidBodyA/B 未导出：返回 btRigidBody& 与 [Const] 生成签名冲突",
+    "btBoxShape.getShapeType() 实测返回 0（基类 m_shapeType 读取问题），不要用它判断形状类型",
+    "未包含 HACD/VHACD 绑定；项目使用独立的 vhacd-wasm 实现"
+  ],
+  "builtAt": "2026-12-04T18:22:43+08:00"
+}
