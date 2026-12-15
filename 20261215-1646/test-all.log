@@ -1,0 +1,428 @@
+
+===== test-dna.js =====
+=== ammo.js (asm.js) ===
+  [PASS] shape: DNA 头为 BULLET
+  [PASS] shape: load
+  [PASS] shape: 1 个 shape
+  [PASS] shape: box 惯量还原
+  [PASS] body: load
+  [PASS] body: 1 个 body
+  [PASS] body: invMass 还原
+  [PASS] compound: load
+  [PASS] compound: 1 个 child
+  [PASS] scene: load
+  [PASS] scene: body 数 >= 1
+  [PASS] bvh: size > 0
+  [PASS] bvh: serialize
+  [PASS] bvh: deserialize 返回 buffer 内指针
+  [PASS] bvh: attach 到 buildBvh=false 的 shape
+  [PASS] bvh: shape 可读回 bvh
+  [PASS] constraint: 序列化前单向模式为 1
+  [PASS] constraint: load
+  [PASS] constraint: 1 个 constraint
+  [PASS] constraint: 指针非空
+  [PASS] constraint: pivotInA 还原
+  [PASS] constraint: pivotInB 还原
+  [PASS] constraint: 反序列化后单向模式默认 0（DNA 不持久化）
+  [PASS] constraint: 手动 addConstraint 成功
+  [PASS] constraint: with_world load
+  [PASS] constraint: with_world 自动入 world
+  [PASS] constraint: with_world body 自动入 world
+=== ammo.wasm.js (wasm) ===
+  [PASS] shape: DNA 头为 BULLET
+  [PASS] shape: load
+  [PASS] shape: 1 个 shape
+  [PASS] shape: box 惯量还原
+  [PASS] body: load
+  [PASS] body: 1 个 body
+  [PASS] body: invMass 还原
+  [PASS] compound: load
+  [PASS] compound: 1 个 child
+  [PASS] scene: load
+  [PASS] scene: body 数 >= 1
+  [PASS] bvh: size > 0
+  [PASS] bvh: serialize
+  [PASS] bvh: deserialize 返回 buffer 内指针
+  [PASS] bvh: attach 到 buildBvh=false 的 shape
+  [PASS] bvh: shape 可读回 bvh
+  [PASS] constraint: 序列化前单向模式为 1
+  [PASS] constraint: load
+  [PASS] constraint: 1 个 constraint
+  [PASS] constraint: 指针非空
+  [PASS] constraint: pivotInA 还原
+  [PASS] constraint: pivotInB 还原
+  [PASS] constraint: 反序列化后单向模式默认 0（DNA 不持久化）
+  [PASS] constraint: 手动 addConstraint 成功
+  [PASS] constraint: with_world load
+  [PASS] constraint: with_world 自动入 world
+  [PASS] constraint: with_world body 自动入 world
+ALL DNA TESTS PASS (54)
+
+===== test-refargs.js =====
+[PASS] btBoxShape.getAabb (btCollisionShape binding, 3 args)
+[PASS] btTriangleShapeEx.getAabb (3 args)
+[PASS] btRigidBody.getAabb (2 args, identity body transform)
+[PASS] btTriangleMesh.addTriangle (3 vector args + optional bool)
+[PASS] btGImpactMeshShape.getAabb (inherited 3-arg binding)
+[PASS] btGImpactCompoundShape.getChildAabb (4 args, 2 Ref outputs)
+ALL REFARGS PASS
+
+===== test-new-api.js =====
+
+== ammo.js (asm.js) ==
+  [PASS] shape.getName 返回字符串
+  [PASS] shape.isPolyhedral
+  [PASS] shape.getContactBreakingThreshold
+  [PASS] transform.invXform identity
+  [PASS] quaternion.setEuler + getW
+  [PASS] quaternion.farthest
+  [PASS] quaternion.nearest
+  [PASS] compound.getChildTransform
+  [PASS] compound.getUpdateRevision
+  [PASS] hull.getNumPoints
+  [PASS] hull.getNumEdges
+  [PASS] hull.getNumPlanes
+  [PASS] hull.getVertex
+  [PASS] hull.getEdge
+  [PASS] hull.getScaledPoint
+  [PASS] hull.isInside
+  [PASS] bvh.usesQuantizedAabbCompression
+  [PASS] bvh.getOwnsBvh
+  [PASS] bvh.build/refit/partialRefit 未抛异常
+  [PASS] world.getCollisionWorld
+  [PASS] world.getSynchronizeAllMotionStates
+  [PASS] world.getLatencyMotionStateInterpolation
+  [PASS] body.proceedToTransform
+  [PASS] body.computeImpulseDenominator
+
+== ammo.wasm.js (wasm) ==
+  [PASS] shape.getName 返回字符串
+  [PASS] shape.isPolyhedral
+  [PASS] shape.getContactBreakingThreshold
+  [PASS] transform.invXform identity
+  [PASS] quaternion.setEuler + getW
+  [PASS] quaternion.farthest
+  [PASS] quaternion.nearest
+  [PASS] compound.getChildTransform
+  [PASS] compound.getUpdateRevision
+  [PASS] hull.getNumPoints
+  [PASS] hull.getNumEdges
+  [PASS] hull.getNumPlanes
+  [PASS] hull.getVertex
+  [PASS] hull.getEdge
+  [PASS] hull.getScaledPoint
+  [PASS] hull.isInside
+  [PASS] bvh.usesQuantizedAabbCompression
+  [PASS] bvh.getOwnsBvh
+  [PASS] bvh.build/refit/partialRefit 未抛异常
+  [PASS] world.getCollisionWorld
+  [PASS] world.getSynchronizeAllMotionStates
+  [PASS] world.getLatencyMotionStateInterpolation
+  [PASS] body.proceedToTransform
+  [PASS] body.computeImpulseDenominator
+ALL NEW API TESTS PASS (48)
+
+===== test-full.js =====
+
+== ammo.js (asm.js) ==
+  -- 数学 --
+  [PASS] btVector3 无参构造 + setValue
+  [PASS] btVector3.length
+  [PASS] btVector3.length2
+  [PASS] btVector3.dot
+  [PASS] btVector3.distance
+  [PASS] btVector3.distance2
+  [PASS] btVector3.normalized/absolute/cross/lerp
+  [PASS] btVector3.setMin/setMax/isZero/fuzzyZero/triple/closestAxis
+  [PASS] btVector3.rotate/op_mul/op_add/op_sub
+  [PASS] btVector4 构造/w/setValue + 继承 btVector3
+  [PASS] btQuaternion 构造/setValue/setEuler/setEulerZYX/setRotation
+  [PASS] quaternion.dot
+  [PASS] quaternion.normalized.w
+  [PASS] quaternion.slerp.w
+  [PASS] quaternion.inverse.w
+  [PASS] quaternion.getAngle
+  [PASS] quaternion.getAngleShortestPath 为有限数
+  [PASS] quaternion.angle
+  [PASS] quaternion.angleShortestPath
+  [PASS] btQuaternion 归一化/点积/slerp/轴/逆/角度
+  [PASS] btQuaternion 运算符
+  [PASS] transform.getRotation.w
+  [PASS] btTransform 构造/identity/origin/rotation/basis
+  [PASS] btTransform mult/inverseTimes/inverse/invXform/op_mul
+  [PASS] btTransform.getOpenGLMatrix/setFromOpenGLMatrix/setBasis
+  -- 形状 --
+  [PASS] btBoxShape 基类方法
+  [PASS] btBoxShape.getAabb
+  [PASS] btSphereShape
+  [PASS] btCapsuleShape/X/Z
+  [PASS] btCylinderShape/X/Z
+  [PASS] btConeShape/X/Z
+  [PASS] btMultiSphereShape 单球
+  [PASS] btConvexHullShape 顶点/边/面/标量点
+  [PASS] btShapeHull
+  [PASS] btCompoundShape 增删/变换/版本
+  [PASS] btEmptyShape/btStaticPlaneShape
+  [PASS] btTriangleMesh 与 btBvhTriangleMeshShape
+  [PASS] btScaledBvhTriangleMeshShape/btConvexTriangleMeshShape
+  [PASS] btHeightfieldTerrainShape
+  [PASS] btTriangleShapeEx/btAABB/btTetrahedronShapeEx
+  -- 刚体 / 世界 --
+  [PASS] btDiscreteDynamicsWorld 构造与基本操作
+  [PASS] btRigidBody 构造与质量属性
+  [PASS] btRigidBody 力/冲量/速度/阻尼
+  [PASS] btRigidBody 变换/重力/额外接口
+  [PASS] btCollisionObject 标志/摩擦/变换/用户数据
+  [PASS] 世界 add/remove/stepSimulation
+  [PASS] 世界 rayTest/AllHits/convexSweep/contactTest
+  [PASS] 世界 contactPairTest + manifold
+  [PASS] btGhostObject / btPairCachingGhostObject
+  [PASS] btAxisSweep3 与世界换 broadphase
+  [PASS] btDispatcherInfo / btContactSolverInfo 属性
+  [PASS] btDefaultCollisionConstructionInfo / btConstraintSetting
+  -- 约束 --
+  [PASS] btPoint2PointConstraint 两种构造/枢轴/设置
+  [PASS] btTypedConstraint 基类方法
+  [PASS] btHingeConstraint 构造/角度/限位/马达
+  [PASS] btConeTwistConstraint 构造/限位/马达
+  [PASS] btGeneric6DofConstraint 构造/限位/帧
+  [PASS] btGeneric6DofSpringConstraint 弹簧
+  [PASS] btSliderConstraint/btFixedConstraint
+  [PASS] 世界 addConstraint/removeConstraint/getConstraint
+  -- 车辆 --
+  [PASS] btVehicleTuning / btDefaultVehicleRaycaster / btRaycastVehicle
+  [PASS] btWheelInfo / RaycastInfo 类型存在
+  -- GImpact --
+  [PASS] btGImpactMeshShape
+  [PASS] btGImpactCompoundShape
+  [PASS] btTetrahedronShapeEx 构造与 setVertices
+
+== ammo.wasm.js (wasm) ==
+  -- 数学 --
+  [PASS] btVector3 无参构造 + setValue
+  [PASS] btVector3.length
+  [PASS] btVector3.length2
+  [PASS] btVector3.dot
+  [PASS] btVector3.distance
+  [PASS] btVector3.distance2
+  [PASS] btVector3.normalized/absolute/cross/lerp
+  [PASS] btVector3.setMin/setMax/isZero/fuzzyZero/triple/closestAxis
+  [PASS] btVector3.rotate/op_mul/op_add/op_sub
+  [PASS] btVector4 构造/w/setValue + 继承 btVector3
+  [PASS] btQuaternion 构造/setValue/setEuler/setEulerZYX/setRotation
+  [PASS] quaternion.dot
+  [PASS] quaternion.normalized.w
+  [PASS] quaternion.slerp.w
+  [PASS] quaternion.inverse.w
+  [PASS] quaternion.getAngle
+  [PASS] quaternion.getAngleShortestPath 为有限数
+  [PASS] quaternion.angle
+  [PASS] quaternion.angleShortestPath
+  [PASS] btQuaternion 归一化/点积/slerp/轴/逆/角度
+  [PASS] btQuaternion 运算符
+  [PASS] transform.getRotation.w
+  [PASS] btTransform 构造/identity/origin/rotation/basis
+  [PASS] btTransform mult/inverseTimes/inverse/invXform/op_mul
+  [PASS] btTransform.getOpenGLMatrix/setFromOpenGLMatrix/setBasis
+  -- 形状 --
+  [PASS] btBoxShape 基类方法
+  [PASS] btBoxShape.getAabb
+  [PASS] btSphereShape
+  [PASS] btCapsuleShape/X/Z
+  [PASS] btCylinderShape/X/Z
+  [PASS] btConeShape/X/Z
+  [PASS] btMultiSphereShape 单球
+  [PASS] btConvexHullShape 顶点/边/面/标量点
+  [PASS] btShapeHull
+  [PASS] btCompoundShape 增删/变换/版本
+  [PASS] btEmptyShape/btStaticPlaneShape
+  [PASS] btTriangleMesh 与 btBvhTriangleMeshShape
+  [PASS] btScaledBvhTriangleMeshShape/btConvexTriangleMeshShape
+  [PASS] btHeightfieldTerrainShape
+  [PASS] btTriangleShapeEx/btAABB/btTetrahedronShapeEx
+  -- 刚体 / 世界 --
+  [PASS] btDiscreteDynamicsWorld 构造与基本操作
+  [PASS] btRigidBody 构造与质量属性
+  [PASS] btRigidBody 力/冲量/速度/阻尼
+  [PASS] btRigidBody 变换/重力/额外接口
+  [PASS] btCollisionObject 标志/摩擦/变换/用户数据
+  [PASS] 世界 add/remove/stepSimulation
+  [PASS] 世界 rayTest/AllHits/convexSweep/contactTest
+  [PASS] 世界 contactPairTest + manifold
+  [PASS] btGhostObject / btPairCachingGhostObject
+  [PASS] btAxisSweep3 与世界换 broadphase
+  [PASS] btDispatcherInfo / btContactSolverInfo 属性
+  [PASS] btDefaultCollisionConstructionInfo / btConstraintSetting
+  -- 约束 --
+  [PASS] btPoint2PointConstraint 两种构造/枢轴/设置
+  [PASS] btTypedConstraint 基类方法
+  [PASS] btHingeConstraint 构造/角度/限位/马达
+  [PASS] btConeTwistConstraint 构造/限位/马达
+  [PASS] btGeneric6DofConstraint 构造/限位/帧
+  [PASS] btGeneric6DofSpringConstraint 弹簧
+  [PASS] btSliderConstraint/btFixedConstraint
+  [PASS] 世界 addConstraint/removeConstraint/getConstraint
+  -- 车辆 --
+  [PASS] btVehicleTuning / btDefaultVehicleRaycaster / btRaycastVehicle
+  [PASS] btWheelInfo / RaycastInfo 类型存在
+  -- GImpact --
+  [PASS] btGImpactMeshShape
+  [PASS] btGImpactCompoundShape
+  [PASS] btTetrahedronShapeEx 构造与 setVertices
+ALL FULL TESTS PASS (130)
+
+===== test-softbody.js =====
+
+== ammo.js (asm.js) ==
+  [PASS] btSoftRigidDynamicsWorld 构造与 worldInfo
+  [PASS] btSoftBodyHelpers.CreateRope
+  [PASS] btSoftBodyHelpers.CreatePatch
+  [PASS] btSoftBodyHelpers.CreateEllipsoid
+  [PASS] btSoftBodyHelpers.CreateFromConvexHull
+  [PASS] btSoftBody 材质/节点/链接/面/四面体
+  [PASS] btSoftBody 质量/变换/力/簇
+  [PASS] btSoftBody.appendAnchor 与刚体锚定
+  [PASS] btSoftBody 作为碰撞对象
+
+== ammo.wasm.js (wasm) ==
+  [PASS] btSoftRigidDynamicsWorld 构造与 worldInfo
+  [PASS] btSoftBodyHelpers.CreateRope
+  [PASS] btSoftBodyHelpers.CreatePatch
+  [PASS] btSoftBodyHelpers.CreateEllipsoid
+  [PASS] btSoftBodyHelpers.CreateFromConvexHull
+  [PASS] btSoftBody 材质/节点/链接/面/四面体
+  [PASS] btSoftBody 质量/变换/力/簇
+  [PASS] btSoftBody.appendAnchor 与刚体锚定
+  [PASS] btSoftBody 作为碰撞对象
+ALL SOFTBODY TESTS PASS (18)
+
+===== test-misc.js =====
+
+== ammo.js (asm.js) ==
+  -- 杂项 --
+  [PASS] btDebugDrawer（JSImplementation）
+  [PASS] btMotionState（JSImplementation）
+  [PASS] btKinematicCharacterController
+  [PASS] 接触回调 setContactAddedCallback/Processed/Destroyed
+  [PASS] btPersistentManifold / btManifoldPoint
+  [PASS] btBroadphaseInterface / btOverlappingPairCache
+  [PASS] btCollisionObjectWrapper（contact 回调参数）
+  [PASS] btIndexedMesh / btIndexedMeshArray
+  [PASS] btCollisionAlgorithmConstructionInfo / btGImpactCollisionAlgorithm
+
+== ammo.wasm.js (wasm) ==
+  -- 杂项 --
+  [PASS] btDebugDrawer（JSImplementation）
+  [PASS] btMotionState（JSImplementation）
+  [PASS] btKinematicCharacterController
+  [PASS] 接触回调 setContactAddedCallback/Processed/Destroyed
+  [PASS] btPersistentManifold / btManifoldPoint
+  [PASS] btBroadphaseInterface / btOverlappingPairCache
+  [PASS] btCollisionObjectWrapper（contact 回调参数）
+  [PASS] btIndexedMesh / btIndexedMeshArray
+  [PASS] btCollisionAlgorithmConstructionInfo / btGImpactCollisionAlgorithm
+ALL MISC TESTS PASS (18)
+
+===== test-constraint-extra.js =====
+=== ammo.js (asm.js) ===
+  [PASS] 6dof: 初始 frameOffsetA = (1,2,3)
+  [PASS] 6dof: 初始 frameOffsetB = (4,5,6)
+  [PASS] 6dof: setFrameOffsetA 后读回 (0.5,0.5,0.5)
+  [PASS] 6dof: setFrameOffsetB 后读回 (1.5,1.5,1.5)
+  [PASS] spring: getStiffness(0) = 12.5
+  [PASS] spring: getDamping(0) = 0.6
+  [PASS] spring: getStiffness(5) = 3.25
+  [PASS] spring: getDamping(5) = 0.125
+  [PASS] p2p: m_setting.m_tau 写回 0.9
+  [PASS] p2p: m_setting.m_damping 写回 0.25
+  [PASS] p2p: m_setting.m_impulseClamp 写回 7
+=== ammo.wasm.js (wasm) ===
+  [PASS] 6dof: 初始 frameOffsetA = (1,2,3)
+  [PASS] 6dof: 初始 frameOffsetB = (4,5,6)
+  [PASS] 6dof: setFrameOffsetA 后读回 (0.5,0.5,0.5)
+  [PASS] 6dof: setFrameOffsetB 后读回 (1.5,1.5,1.5)
+  [PASS] spring: getStiffness(0) = 12.5
+  [PASS] spring: getDamping(0) = 0.6
+  [PASS] spring: getStiffness(5) = 3.25
+  [PASS] spring: getDamping(5) = 0.125
+  [PASS] p2p: m_setting.m_tau 写回 0.9
+  [PASS] p2p: m_setting.m_damping 写回 0.25
+  [PASS] p2p: m_setting.m_impulseClamp 写回 7
+ALL CONSTRAINT EXTRA TESTS PASS (22)
+
+===== test-oneway.js =====
+=== ammo.js (asm.js) ===
+  [PASS] API: 新建 P2P 默认单向模式为 0（双向）
+  [PASS] API: setOneWayMode(1) 后读回 1
+  [PASS] API: setOneWayMode(2) 后读回 2
+  [PASS] API: 非法值 3 回退为 0
+  [PASS] API: 非法值 -1 回退为 0
+  [PASS] API: 可切回双向 0
+  [PASS] API: 非 P2P（Fixed）设置 1 被忽略，保持 0
+  [PASS] API: 非 P2P（Hinge）设置 2 被忽略，保持 0
+  [PASS] API: addConstraint 后约束数为 1
+  [PASS] API: removeConstraint 后约束数为 0
+  [PASS] API: 移除约束后可正常步进
+  [PASS] Damping: getLinearDamping=0.5
+  [PASS] Damping: getAngularDamping=0.25
+  [PASS] Damping: 线速度按 (1-d)^dt 衰减
+  [PASS] Damping: 角速度按 (1-d)^dt 衰减
+  [PASS] Damping: 超出 [0,1] 被钳制
+  [PASS] A→B: 屏蔽端 A 与无约束对照逐帧一致（位置/速度/角速度误差 < 1e-5）
+  [PASS] A→B: A 四元数无偏差
+  [PASS] A→B: 被拖端 B 与零质量动态体基准一致（< 1e-5）
+  [PASS] A→B: B 被飞机沿 +X 拖动
+  [PASS] A→B: A 保持高度 y=10（不被吊物下拉）
+  [PASS] A→B: 稳定段挂点误差受控（末帧 < 0.05，全程 < 0.2）
+  [PASS] 默认 mode=0: 仍为双向（A 被 B 拉低且轨迹明显偏离无约束对照）
+  [PASS] B→A: 屏蔽端 B 与无约束对照逐帧一致（位置/速度/角速度误差 < 1e-5）
+  [PASS] B→A: B 四元数无偏差
+  [PASS] B→A: 被拖端 A 与零质量动态体基准一致（< 1e-5）
+  [PASS] B→A: A 被 B 沿 +X 拖动
+  [PASS] B→A: B 保持高度 y=6.75
+  [PASS] B→A: 稳定段挂点误差受控（末帧 < 0.02，全程 < 0.05）
+  [PASS] 默认 mode=0: B→A 方向同样双向受影响
+=== ammo.wasm.js (wasm) ===
+  [PASS] API: 新建 P2P 默认单向模式为 0（双向）
+  [PASS] API: setOneWayMode(1) 后读回 1
+  [PASS] API: setOneWayMode(2) 后读回 2
+  [PASS] API: 非法值 3 回退为 0
+  [PASS] API: 非法值 -1 回退为 0
+  [PASS] API: 可切回双向 0
+  [PASS] API: 非 P2P（Fixed）设置 1 被忽略，保持 0
+  [PASS] API: 非 P2P（Hinge）设置 2 被忽略，保持 0
+  [PASS] API: addConstraint 后约束数为 1
+  [PASS] API: removeConstraint 后约束数为 0
+  [PASS] API: 移除约束后可正常步进
+  [PASS] Damping: getLinearDamping=0.5
+  [PASS] Damping: getAngularDamping=0.25
+  [PASS] Damping: 线速度按 (1-d)^dt 衰减
+  [PASS] Damping: 角速度按 (1-d)^dt 衰减
+  [PASS] Damping: 超出 [0,1] 被钳制
+  [PASS] A→B: 屏蔽端 A 与无约束对照逐帧一致（位置/速度/角速度误差 < 1e-5）
+  [PASS] A→B: A 四元数无偏差
+  [PASS] A→B: 被拖端 B 与零质量动态体基准一致（< 1e-5）
+  [PASS] A→B: B 被飞机沿 +X 拖动
+  [PASS] A→B: A 保持高度 y=10（不被吊物下拉）
+  [PASS] A→B: 稳定段挂点误差受控（末帧 < 0.05，全程 < 0.2）
+  [PASS] 默认 mode=0: 仍为双向（A 被 B 拉低且轨迹明显偏离无约束对照）
+  [PASS] B→A: 屏蔽端 B 与无约束对照逐帧一致（位置/速度/角速度误差 < 1e-5）
+  [PASS] B→A: B 四元数无偏差
+  [PASS] B→A: 被拖端 A 与零质量动态体基准一致（< 1e-5）
+  [PASS] B→A: A 被 B 沿 +X 拖动
+  [PASS] B→A: B 保持高度 y=6.75
+  [PASS] B→A: 稳定段挂点误差受控（末帧 < 0.02，全程 < 0.05）
+  [PASS] 默认 mode=0: B→A 方向同样双向受影响
+ALL ONE-WAY TESTS PASS (60)
+
+===== SUMMARY =====
+  test-dna.js
+  test-refargs.js
+  test-new-api.js
+  test-full.js
+  test-softbody.js
+  test-misc.js
+  test-constraint-extra.js
+  test-oneway.js
+
+ALL TEST SCRIPTS PASSED

@@ -1,0 +1,69 @@
+{
+  "stage": "oneway-p2p",
+  "builtAt": "2026-12-15T16:46:00+08:00",
+  "ammoCommit": "5c20a19b6590880b27956db06bf696bf2c88d304",
+  "worktreeDirty": true,
+  "note": "在 20261208-1052 基线（Bullet 2.82，含 0004-0007 补丁，HEAD 5c20a19 仅 types 变更）之上新增“P2P 单向约束模式”能力：btTypedConstraint 增加 m_oneWayMode（0=双向默认，1=A→B 仅约束/驱动 bodyB，2=B→A 仅约束/驱动 bodyA；仅对 btPoint2PointConstraint 生效，其他约束类型调用会被置回 0；非法值归一为 0），并在 IDL 导出 setOneWayMode(long)/getOneWayMode()。求解器改动：jacDiagABInv 求和时跳过被屏蔽端的惯量项；标量迭代 resolveSingleConstraintRowGeneric 忽略被屏蔽端的 delta 速度增量并跳过对其施加冲量，SIMD 路径遇单向标志回退标量；setup 把约束的 oneWayMode 写入 btSolverConstraint；finish 的 jointFeedback 按模式屏蔽被屏蔽端。DNA 序列化不持久化该标志，反序列化后默认 0。新增 tests/test-oneway.ts（API/阻尼/A→B/B→A 数值对照，asm 与 wasm 各 30 项），tests/test-dna.ts 增加序列化前后单向模式检查。",
+  "baseBuild": "20261208-1052",
+  "sourceFiles": [
+    "ammo.idl",
+    "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h",
+    "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.cpp",
+    "bullet/src/BulletDynamics/ConstraintSolver/btSolverConstraint.h",
+    "bullet/src/BulletDynamics/ConstraintSolver/btSequentialImpulseConstraintSolver.cpp",
+    "tests/run-all.ts",
+    "tests/test-dna.ts",
+    "tests/test-oneway.ts"
+  ],
+  "addedApi": {
+    "btTypedConstraint": [
+      "setOneWayMode(mode: number): void",
+      "getOneWayMode(): number"
+    ]
+  },
+  "toolchain": {
+    "emsdk": "3.1.35",
+    "cmake": "4.3.1-msvc1",
+    "ninja": "1.13.2",
+    "closure": false,
+    "buildConfig": "Release (-O3 -DNDEBUG)"
+  },
+  "artifacts": {
+    "ammo.js": {
+      "bytes": 3063885,
+      "sha256": "E3243F56B75B7B14142ACEBCFACBD401FE7580DA0DDAAA052B3FD662E1EB6B1E"
+    },
+    "ammo.wasm.js": {
+      "bytes": 1201889,
+      "sha256": "9A459C5D5A4B14029C27C292081F4D52F8722BE3DD75D72AE595F5D7FD6A645D"
+    },
+    "ammo.wasm.wasm": {
+      "bytes": 905824,
+      "sha256": "67059833455F58F551817AA24A441FC5A8D392FF633B81082BEBB93A2AF1A254"
+    }
+  },
+  "types": {
+    "ammo.d.ts": "由 node types/gen-ammo-dts.js 从 ammo.idl + docs/ammo-docs.json 生成（英文注释）；同步到 PhantasyEngine/src/ammo-custom-build/ammo.d.ts 时保留中文注释并在 btTypedConstraint 中增补 setOneWayMode/getOneWayMode，去注释后与生成版逐行一致。"
+  },
+  "tests": {
+    "run-all.js": "ALL TEST SCRIPTS PASSED",
+    "test-dna.js": "ALL DNA TESTS PASS (54)",
+    "test-refargs.js": "ALL REFARGS PASS (6)",
+    "test-new-api.js": "ALL NEW API TESTS PASS (48)",
+    "test-full.js": "ALL FULL TESTS PASS (130)",
+    "test-softbody.js": "ALL SOFTBODY TESTS PASS (18)",
+    "test-misc.js": "ALL MISC TESTS PASS (18)",
+    "test-constraint-extra.js": "ALL CONSTRAINT EXTRA TESTS PASS (22)",
+    "test-oneway.js": "ALL ONE-WAY TESTS PASS (60)",
+    "modules": [
+      "ammo.js (asm.js)",
+      "ammo.wasm.js (wasm)"
+    ]
+  },
+  "limitations": [
+    "单向模式仅对 btPoint2PointConstraint 生效；其他约束类型调用 setOneWayMode 会被置 0。",
+    "DNA 序列化不保存 m_oneWayMode，反序列化后默认 0（双向），需要单向时须再次调用 setOneWayMode。",
+    "旧 path solveConstraintObsolete 路径不支持单向模式。",
+    "单向模式只改变约束求解器的力/冲量分配，不改变位姿/速度同步语义（运动学差分、瞬移冲击等仍需上层处理）。"
+  ]
+}
