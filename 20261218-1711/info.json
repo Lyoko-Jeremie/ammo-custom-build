@@ -1,0 +1,90 @@
+{
+  "stage": "ccd-filter-callback",
+  "builtAt": "2026-12-18T17:13:00+08:00",
+  "ammoCommit": "e6544c2",
+  "worktreeDirty": true,
+  "note": "在 20261215-1646 基线之上新增“凸扫过滤回调”能力：新增公共头文件 ammo_ccd_callback.h 定义 btLiftClosestNotMeConvexResultCallback（继承 btCollisionWorld::ClosestConvexResultCallback），复制 Bullet 内置 btClosestNotMeConvexResultCallback 的过滤语义：needsCollision 排除自身、按 group/mask 过滤、并用 m_dispatcher->needsResponse(m_me, otherObj) 排除无接触响应物体（如 flags=5 的 sensor、flags=4 的无响应体）与 static/kinematic 对；addSingleResult 忽略自身、!hasContactResponse() 以及背离扫掠方向/穿透容差内的命中。通过 ammo.h include 与 ammo.idl 新接口（implements ConvexResultCallback，暴露 m_hitCollisionObject/m_hitNormalWorld/m_hitPointWorld/m_allowedPenetration）导出到 JS。未改动 Bullet 源码与内置 CCD。",
+  "baseBuild": "20261215-1646",
+  "sourceFiles": [
+    "ammo.h",
+    "ammo.idl",
+    "ammo_ccd_callback.h",
+    "types/ammo.d.ts",
+    "docs/ammo-docs.json",
+    "tools/extract-docs.py"
+  ],
+  "addedApi": {
+    "btLiftClosestNotMeConvexResultCallback": [
+      "constructor(me: btCollisionObject, convexFromWorld: btVector3, convexToWorld: btVector3, dispatcher: btDispatcher)",
+      "m_hitCollisionObject: btCollisionObject",
+      "m_hitNormalWorld: btVector3",
+      "m_hitPointWorld: btVector3",
+      "m_allowedPenetration: number",
+      "implements ConvexResultCallback (hasHit, m_collisionFilterGroup, m_collisionFilterMask, m_closestHitFraction)"
+    ]
+  },
+  "toolchain": {
+    "emsdk": "3.1.35",
+    "cmake": "4.3.1-msvc1",
+    "ninja": "1.13.2",
+    "closure": false,
+    "buildConfig": "Release (-O3 -DNDEBUG)",
+    "extraConfigureFlags": [
+      "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+      "-DPython3_EXECUTABLE=E:/Code/emsdk/python/3.9.2-nuget_64bit/python.exe",
+      "-DPYTHON=E:/Code/emsdk/python/3.9.2-nuget_64bit/python.exe"
+    ]
+  },
+  "artifacts": {
+    "ammo.js": {
+      "bytes": 3080619,
+      "sha256": "9677F25524D6309673E086D8ED9D67D1195D0D2F99BC65E58D8FB918C8434644"
+    },
+    "ammo.wasm.js": {
+      "bytes": 1216363,
+      "sha256": "B937DD831B99C092B50FAF5504DE9881116002B7EAC9AEA5CF4C03376CCE42F1"
+    },
+    "ammo.wasm.wasm": {
+      "bytes": 906882,
+      "sha256": "9134D5C94F92D11DB73F0E2078C0890F6B15798ACA573F6350174B23B564D4E1"
+    }
+  },
+  "types": {
+    "ammo.d.ts": "先运行 py -3 tools/extract-docs.py 刷新 docs/ammo-docs.json（extract-docs.py 已把 ammo_ccd_callback.h 加入 EXTRA_HEADER_FILES 索引；新类 @remarks 为 ammo_ccd_callback.h:18，m_allowedPenetration 为 ammo_ccd_callback.h:67），再运行 node types/gen-ammo-dts.js 生成（英文注释，含新类声明）；271429 字节，SHA256 2A2DDDE54715DAFC2B258A3211DDBDD4F2C9EC96636E813ED0AFFAC14B6E0347。已复制到本目录 types/ 与前端资产 frontView/projects/view-v2/src/assets/ammo-20261218-1711/types/。",
+    "engineAmmoDts": "ThreePhysics/src/ammo-custom-build/ammo.d.ts（中文手工版）已同步新类声明（保留既有中文注释与手工修正）；274127 字节，SHA256 A42B90CDCA26ACF3439321CB128B32DB472C87401075818465933E87C4AD8AA4。"
+  },
+  "patch": {
+    "file": "patches/0009-ccd-filter-callback.patch",
+    "bytes": 10989,
+    "sha256": "8E19BFB66D617B923D4D19B4F1D1BCB95CD58FAF076F7CF08796A93EEF6D97C2",
+    "files": [
+      "ammo.h",
+      "ammo.idl",
+      "ammo_ccd_callback.h",
+      "docs/ammo-docs.json",
+      "tools/extract-docs.py",
+      "types/ammo.d.ts"
+    ]
+  },
+  "tests": {
+    "run-all.js": "ALL TEST SCRIPTS PASSED",
+    "test-dna.js": "ALL DNA TESTS PASS (54)",
+    "test-refargs.js": "ALL REFARGS PASS",
+    "test-new-api.js": "ALL NEW API TESTS PASS (48)",
+    "test-full.js": "ALL FULL TESTS PASS (130)",
+    "test-softbody.js": "ALL SOFTBODY TESTS PASS (18)",
+    "test-misc.js": "ALL MISC TESTS PASS (18)",
+    "test-constraint-extra.js": "ALL CONSTRAINT EXTRA TESTS PASS (22)",
+    "test-oneway.js": "ALL ONE-WAY TESTS PASS (60)",
+    "verify-ccd-callback.js": "ALL CCD CALLBACK VERIFY TESTS PASSED (50: asm 25 + wasm 25)",
+    "modules": [
+      "ammo.js (asm.js)",
+      "ammo.wasm.js (wasm)"
+    ]
+  },
+  "limitations": [
+    "新类只提供 sweep 回调；ThreePhysics 尚未封装 sweepConvexSphere 与吊物 CCD 夹紧。",
+    "已同步前端 assets/ammo-20261218-1711、AmmoBootstrap.ts 引用、测试与探针硬编码路径及 ThreePhysics 中文版 ammo.d.ts；Electron XGF 打包资产尚未重新生成/同步。",
+    "改 IDL 后重编需手动删除旧 ammo.js/ammo.wasm.js/ammo.wasm.wasm 再跑 ninja（链接依赖未列 glue.o）。"
+  ]
+}

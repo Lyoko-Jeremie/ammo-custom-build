@@ -1,0 +1,270 @@
+diff --git a/ammo.h b/ammo.h
+index 56da162..27a3ec6 100644
+--- a/ammo.h
++++ b/ammo.h
+@@ -11,6 +11,7 @@
+ #include "BulletSoftBody/btSoftRigidDynamicsWorld.h"
+ #include "BulletCollision/Gimpact/btGImpactCollisionAlgorithm.h"
+ #include "BulletCollision/Gimpact/btGImpactShape.h"
++#include "ammo_ccd_callback.h"
+ 
+ //Web IDL doesn't seem to support C++ templates so this is the best we can do
+ //https://stackoverflow.com/questions/42517010/is-there-a-way-to-create-webidl-bindings-for-c-templated-types#comment82966925_42517010
+diff --git a/ammo.idl b/ammo.idl
+index 9627ee6..2e55df7 100644
+--- a/ammo.idl
++++ b/ammo.idl
+@@ -322,6 +322,17 @@ interface ClosestConvexResultCallback {
+ };
+ ClosestConvexResultCallback implements ConvexResultCallback;
+ 
++interface btLiftClosestNotMeConvexResultCallback {
++  void btLiftClosestNotMeConvexResultCallback([Const] btCollisionObject me,
++      [Const, Ref] btVector3 convexFromWorld, [Const, Ref] btVector3 convexToWorld,
++      btDispatcher dispatcher);
++  [Const] attribute btCollisionObject m_hitCollisionObject;
++  [Value] attribute btVector3 m_hitNormalWorld;
++  [Value] attribute btVector3 m_hitPointWorld;
++  attribute float m_allowedPenetration;
++};
++btLiftClosestNotMeConvexResultCallback implements ConvexResultCallback;
++
+ interface btCollisionShape {
+   void setLocalScaling([Const, Ref] btVector3 scaling);
+   [Const, Ref] btVector3 getLocalScaling();
+diff --git a/ammo_ccd_callback.h b/ammo_ccd_callback.h
+new file mode 100644
+index 0000000..4880d03
+--- /dev/null
++++ b/ammo_ccd_callback.h
+@@ -0,0 +1,71 @@
++#ifndef AMMO_CCD_CALLBACK_H
++#define AMMO_CCD_CALLBACK_H
++
++#include "btBulletDynamicsCommon.h"
++#include "BulletCollision/BroadphaseCollision/btDispatcher.h"
++
++// Convex sweep result callback that mirrors Bullet's internal CCD filtering
++// (btClosestNotMeConvexResultCallback in btDiscreteDynamicsWorld.cpp) while
++// being publicly exposed to JavaScript through Web IDL.
++//
++// Behavior:
++//  - ignores the moving body itself;
++//  - ignores objects that do not pass the callback's collision group/mask;
++//  - ignores objects rejected by btDispatcher::needsResponse (this excludes
++//    CF_NO_CONTACT_RESPONSE objects such as sensors and static/kinematic pairs);
++//  - ignores hits whose normal points away from the sweep direction
++//    (within m_allowedPenetration).
++class btLiftClosestNotMeConvexResultCallback : public btCollisionWorld::ClosestConvexResultCallback
++{
++public:
++	btLiftClosestNotMeConvexResultCallback(const btCollisionObject* me,
++		const btVector3& fromA, const btVector3& toA,
++		btDispatcher* dispatcher)
++		: btCollisionWorld::ClosestConvexResultCallback(fromA, toA),
++		  m_me(me),
++		  m_allowedPenetration(btScalar(0)),
++		  m_dispatcher(dispatcher)
++	{
++	}
++
++	virtual bool needsCollision(btBroadphaseProxy* proxy0) const
++	{
++		if (proxy0 == 0)
++			return false;
++		const btCollisionObject* clientObj = static_cast<const btCollisionObject*>(proxy0->m_clientObject);
++		if (clientObj == 0 || clientObj == m_me)
++			return false;
++		if (!btCollisionWorld::ClosestConvexResultCallback::needsCollision(proxy0))
++			return false;
++		return m_dispatcher->needsResponse(m_me, clientObj);
++	}
++
++	virtual btScalar addSingleResult(btCollisionWorld::LocalConvexResult& convexResult, bool normalInWorldSpace)
++	{
++		if (convexResult.m_hitCollisionObject == 0 || convexResult.m_hitCollisionObject == m_me)
++			return btScalar(1);
++		if (!convexResult.m_hitCollisionObject->hasContactResponse())
++			return btScalar(1);
++
++		btVector3 hitNormalWorld;
++		if (normalInWorldSpace)
++		{
++			hitNormalWorld = convexResult.m_hitNormalLocal;
++		}
++		else
++		{
++			hitNormalWorld = convexResult.m_hitCollisionObject->getWorldTransform().getBasis() * convexResult.m_hitNormalLocal;
++		}
++		const btVector3 relativeVelocity = m_convexToWorld - m_convexFromWorld;
++		if (hitNormalWorld.dot(relativeVelocity) >= -m_allowedPenetration)
++			return btScalar(1);
++
++		return btCollisionWorld::ClosestConvexResultCallback::addSingleResult(convexResult, normalInWorldSpace);
++	}
++
++	const btCollisionObject* m_me;
++	btScalar m_allowedPenetration;
++	btDispatcher* m_dispatcher;
++};
++
++#endif // AMMO_CCD_CALLBACK_H
+diff --git a/docs/ammo-docs.json b/docs/ammo-docs.json
+index 0e70a28..99027c9 100644
+--- a/docs/ammo-docs.json
++++ b/docs/ammo-docs.json
+@@ -2,12 +2,12 @@
+   "generator": "libclang raw_comment",
+   "libclang": "C:\\Program Files\\LLVM\\bin\\libclang.dll",
+   "coverage": {
+-    "interfaces": 136,
+-    "classes_with_docs": 106,
++    "interfaces": 137,
++    "classes_with_docs": 107,
+     "classes_skipped": 21,
+-    "members_total": 713,
++    "members_total": 717,
+     "members_documented": 239,
+-    "member_percent": 33.52
++    "member_percent": 33.33
+   },
+   "skipped": [
+     "ConcreteContactResultCallback",
+@@ -1450,6 +1450,62 @@
+         }
+       }
+     },
++    "btLiftClosestNotMeConvexResultCallback": {
++      "doc": "RayResultCallback is used to report new raycast results",
++      "idl": "interface btLiftClosestNotMeConvexResultCallback",
++      "cpp": "class btLiftClosestNotMeConvexResultCallback",
++      "header": "ammo_ccd_callback.h:18",
++      "members": {
++        "m_hitCollisionObject": {
++          "doc": "",
++          "idl": "attribute btCollisionObject m_hitCollisionObject;",
++          "cpp": "const btCollisionObject * m_hitCollisionObject;",
++          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:388"
++        },
++        "m_hitNormalWorld": {
++          "doc": "",
++          "idl": "attribute btVector3 m_hitNormalWorld;",
++          "cpp": "btVector3 m_hitNormalWorld;",
++          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:386"
++        },
++        "m_hitPointWorld": {
++          "doc": "",
++          "idl": "attribute btVector3 m_hitPointWorld;",
++          "cpp": "btVector3 m_hitPointWorld;",
++          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:387"
++        },
++        "m_allowedPenetration": {
++          "doc": "",
++          "idl": "attribute float m_allowedPenetration;",
++          "cpp": "btScalar m_allowedPenetration;",
++          "header": "ammo_ccd_callback.h:67"
++        },
++        "hasHit": {
++          "doc": "",
++          "idl": "boolean hasHit();",
++          "cpp": "bool hasHit() const;",
++          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:357"
++        },
++        "m_collisionFilterGroup": {
++          "doc": "",
++          "idl": "attribute short m_collisionFilterGroup;",
++          "cpp": "short m_collisionFilterGroup;",
++          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:343"
++        },
++        "m_collisionFilterMask": {
++          "doc": "",
++          "idl": "attribute short m_collisionFilterMask;",
++          "cpp": "short m_collisionFilterMask;",
++          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:344"
++        },
++        "m_closestHitFraction": {
++          "doc": "",
++          "idl": "attribute float m_closestHitFraction;",
++          "cpp": "btScalar m_closestHitFraction;",
++          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:342"
++        }
++      }
++    },
+     "btCollisionShape": {
+       "doc": "The btCollisionShape class provides an interface for collision shapes that can be shared among btCollisionObjects.",
+       "idl": "interface btCollisionShape",
+diff --git a/tools/extract-docs.py b/tools/extract-docs.py
+index bfcd49d..8c3c25e 100644
+--- a/tools/extract-docs.py
++++ b/tools/extract-docs.py
+@@ -37,6 +37,10 @@ BULLET_DIRS = [
+     os.path.join(ROOT, "bullet", "src"),
+     os.path.join(ROOT, "bullet", "Extras"),
+ ]
++# 不在 Bullet 源码树内、由 Ammo 自定义构建额外导出的头文件。
++EXTRA_HEADER_FILES = [
++    os.path.join(ROOT, "ammo_ccd_callback.h"),
++]
+ LIBCLANG = r"C:\Program Files\LLVM\bin\libclang.dll"
+ ci.Config.set_library_file(LIBCLANG)
+ 
+@@ -149,6 +153,17 @@ def build_class_index():
+                     name = m.group(1)
+                     if name not in index:
+                         index[name] = path
++    for path in EXTRA_HEADER_FILES:
++        if not os.path.isfile(path):
++            continue
++        try:
++            with open(path, encoding="utf-8", errors="ignore") as fh:
++                source = fh.read()
++        except OSError:
++            continue
++        for m in CLASS_RE.finditer(source):
++            name = m.group(1)
++            index.setdefault(name, path)
+     return index
+ 
+ 
+diff --git a/types/ammo.d.ts b/types/ammo.d.ts
+index aea06d1..dd52833 100644
+--- a/types/ammo.d.ts
++++ b/types/ammo.d.ts
+@@ -1002,6 +1002,37 @@ declare module Ammo {
+          */
+         m_hitPointWorld: btVector3;
+     }
++    /** RayResultCallback is used to report new raycast results
++     * @remarks IDL: `interface btLiftClosestNotMeConvexResultCallback`
++     * @remarks C++: `class btLiftClosestNotMeConvexResultCallback` (ammo_ccd_callback.h:18)
++     */
++    class btLiftClosestNotMeConvexResultCallback extends ConvexResultCallback {
++        constructor(me: btCollisionObject, convexFromWorld: btVector3, convexToWorld: btVector3, dispatcher: btDispatcher);
++        get_m_hitCollisionObject(): btCollisionObject;
++        set_m_hitCollisionObject(m_hitCollisionObject: btCollisionObject): void;
++        /** @remarks IDL: `attribute btCollisionObject m_hitCollisionObject;`
++         * @remarks C++: `const btCollisionObject * m_hitCollisionObject;` (bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:388)
++         */
++        m_hitCollisionObject: btCollisionObject;
++        get_m_hitNormalWorld(): btVector3;
++        set_m_hitNormalWorld(m_hitNormalWorld: btVector3): void;
++        /** @remarks IDL: `attribute btVector3 m_hitNormalWorld;`
++         * @remarks C++: `btVector3 m_hitNormalWorld;` (bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:386)
++         */
++        m_hitNormalWorld: btVector3;
++        get_m_hitPointWorld(): btVector3;
++        set_m_hitPointWorld(m_hitPointWorld: btVector3): void;
++        /** @remarks IDL: `attribute btVector3 m_hitPointWorld;`
++         * @remarks C++: `btVector3 m_hitPointWorld;` (bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:387)
++         */
++        m_hitPointWorld: btVector3;
++        get_m_allowedPenetration(): number;
++        set_m_allowedPenetration(m_allowedPenetration: number): void;
++        /** @remarks IDL: `attribute float m_allowedPenetration;`
++         * @remarks C++: `btScalar m_allowedPenetration;` (ammo_ccd_callback.h:67)
++         */
++        m_allowedPenetration: number;
++    }
+     /** The btCollisionShape class provides an interface for collision shapes that can be shared among btCollisionObjects.
+      * @remarks IDL: `interface btCollisionShape`
+      * @remarks C++: `class btCollisionShape` (bullet/src/BulletCollision/CollisionShapes/btCollisionShape.h:27)

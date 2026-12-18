@@ -1,0 +1,9 @@
+[1/4] Generating ammo bindings
+[2/4] Building ammo bindings
+[3/4] Building ammo webassembly
+emcc:WARNING: --llvm-lto ignored when using llvm backend
+emcc: warning: EXTRA_EXPORTED_RUNTIME_METHODS is deprecated, please use EXPORTED_RUNTIME_METHODS instead [-Wdeprecated]
+[4/4] Building ammo javascript
+emcc:WARNING: --llvm-lto ignored when using llvm backend
+emcc: warning: EXTRA_EXPORTED_RUNTIME_METHODS is deprecated, please use EXPORTED_RUNTIME_METHODS instead [-Wdeprecated]
+emcc: warning: enabling transpilation via closure due to browser version settings.  This warning can be suppressed by passing `--closure=1` or `--closure=0` to opt into our explicitly. [-Wtranspile]

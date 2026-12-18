@@ -1,0 +1,60 @@
+
+===== ammo.js (asm.js) =====
+  [PASS] class btLiftClosestNotMeConvexResultCallback exported
+  [PASS] btGImpactCollisionAlgorithm still exported
+  [PASS] default m_collisionFilterGroup = 1
+  [PASS] default m_collisionFilterMask = -1
+  [PASS] default m_closestHitFraction = 1
+  [PASS] default hasHit() = false
+  [PASS] default m_allowedPenetration = 0
+  [PASS] set m_allowedPenetration = 0.25
+  [PASS] new cb mask=3: hasHit
+  [PASS] new cb mask=3: hit ground (flags 1)
+  [PASS] new cb mask=3: fraction ≈ 0.4
+  [PASS] new cb mask=3: normal ≈ (0,1,0)
+  [PASS] new cb mask=3: point ≈ (0,0,0)
+  [PASS] new cb mask=19: skips sensor via needsResponse and hits ground
+  [PASS] old cb mask=3: hits ground fraction 0.4
+  [PASS] old cb mask=19: hits nearest sensor (flags 5, frac < 0.2)
+  [PASS] new cb mask=16: no hit (sensor filtered, ground excluded by group)
+  [PASS] new cb: flags=4 (NO_CONTACT_RESPONSE only) object skipped, hits ground
+  [PASS] old cb: flags=4 object is hit by plain ClosestConvexResultCallback
+  [PASS] new cb excludes me itself (hit is not me)
+  [info] old cb mask=19 hitPtr=7120832 flags=5 frac=0.045000 (mePtr=7114672)
+  [PASS] proxy sweep: simple box hits ground fraction 0.4
+  [PASS] proxy sweep: compound body hits ground fraction 0.4
+  [PASS] proxy sweep: GImpact body hits ground fraction 0.4
+  [PASS] builtin CCD still clamps high-speed convex box (y ≈ 0.5)
+  [PASS] old build (20261215-1646) has no btLiftClosestNotMeConvexResultCallback
+
+===== ammo.wasm.js (wasm) =====
+  [PASS] class btLiftClosestNotMeConvexResultCallback exported
+  [PASS] btGImpactCollisionAlgorithm still exported
+  [PASS] default m_collisionFilterGroup = 1
+  [PASS] default m_collisionFilterMask = -1
+  [PASS] default m_closestHitFraction = 1
+  [PASS] default hasHit() = false
+  [PASS] default m_allowedPenetration = 0
+  [PASS] set m_allowedPenetration = 0.25
+  [PASS] new cb mask=3: hasHit
+  [PASS] new cb mask=3: hit ground (flags 1)
+  [PASS] new cb mask=3: fraction ≈ 0.4
+  [PASS] new cb mask=3: normal ≈ (0,1,0)
+  [PASS] new cb mask=3: point ≈ (0,0,0)
+  [PASS] new cb mask=19: skips sensor via needsResponse and hits ground
+  [PASS] old cb mask=3: hits ground fraction 0.4
+  [PASS] old cb mask=19: hits nearest sensor (flags 5, frac < 0.2)
+  [PASS] new cb mask=16: no hit (sensor filtered, ground excluded by group)
+  [PASS] new cb: flags=4 (NO_CONTACT_RESPONSE only) object skipped, hits ground
+  [PASS] old cb: flags=4 object is hit by plain ClosestConvexResultCallback
+  [PASS] new cb excludes me itself (hit is not me)
+  [info] old cb mask=19 hitPtr=7120832 flags=5 frac=0.045000 (mePtr=7114672)
+  [PASS] proxy sweep: simple box hits ground fraction 0.4
+  [PASS] proxy sweep: compound body hits ground fraction 0.4
+  [PASS] proxy sweep: GImpact body hits ground fraction 0.4
+  [PASS] builtin CCD still clamps high-speed convex box (y ≈ 0.5)
+  [PASS] old build (20261215-1646) has no btLiftClosestNotMeConvexResultCallback
+
+===== SUMMARY =====
+pass=50 fail=0
+ALL CCD CALLBACK VERIFY TESTS PASSED
