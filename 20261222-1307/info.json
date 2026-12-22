@@ -1,0 +1,72 @@
+{
+  "stage": "spherical-cone-swing-damping-centering",
+  "builtAt": "2026-12-22T06:07:13.240Z",
+  "ammoCommit": "13d88c3",
+  "worktreeDirty": true,
+  "note": "在 20261222-1230 之上为 btSphericalConeRodConstraint 增加摆动阻尼与双侧归中。最终实现（软行重构）：swingDamping>0 追加 3 条双边软阻尼行 = 2 条球心线切向相对阻尼（仅所有启用圆锥内部生效，越界让位给硬限位）+ 1 条绕杆轴扭转阻尼 (ωB-ωA)·u；swingCentering>0 时每个启用圆锥各追加 1 条软归中行（J·v=+θ̇，含刚体姿态项，隐式目标 θ→0，A/B 两侧同时独立施加）；默认 swingDamping=16.0 1/s、swingCentering=64.0 1/s²；阻尼隐式后向欧拉、归中每步 dt²·Σk_eff<=1 限幅，setter 对 <=0/NaN/Inf/>=1e30 归零；速度口径含外力/外力矩冲量；oneWay 对所有行生效。修复旧版仅拉球心线导致吊物绕杆轴自转时绕圈的问题。IDL 未变（仍为 set/getSwingDamping、set/getSwingCentering）；TS 通过 Constraints.setSphericalConeRodSwing/getSphericalConeRodSwing 与 SphericalConeRodConfig.swingDamping/swingCentering 设置。",
+  "baseBuild": "20261222-1230",
+  "sourceFiles": [
+    "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h",
+    "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.cpp",
+    "ammo.idl",
+    "docs/ammo-docs.json",
+    "types/ammo.d.ts"
+  ],
+  "addedApi": {
+    "btSphericalConeRodConstraint": [
+      "setSwingDamping(damping: number): void",
+      "getSwingDamping(): number",
+      "setSwingCentering(centering: number): void",
+      "getSwingCentering(): number"
+    ]
+  },
+  "defaults": {
+    "swingDamping": 16,
+    "swingCentering": 64
+  },
+  "toolchain": {
+    "emsdk": "3.1.35",
+    "cmake": "4.3.1-msvc1",
+    "ninja": "1.13.2",
+    "closure": false,
+    "buildConfig": "Release (-O3 -DNDEBUG)",
+    "extraConfigureFlags": [
+      "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+      "-DPython3_EXECUTABLE=E:/Code/emsdk/python/3.9.2-nuget_64bit/python.exe",
+      "-DPYTHON=E:/Code/emsdk/python/3.9.2-nuget_64bit/python.exe"
+    ]
+  },
+  "artifacts": {
+    "ammo.js": {
+      "bytes": 3130569,
+      "sha256": "E087B71D4A2CFECE13023F04F542BE8E371A4DA48EC19AEB6BDCF6AF45FC8BDE"
+    },
+    "ammo.wasm.js": {
+      "bytes": 1244655,
+      "sha256": "03A7899B373ECA0E782207FDCF362538A0C743E5A115ADB286EB6741C467E4C9"
+    },
+    "ammo.wasm.wasm": {
+      "bytes": 917050,
+      "sha256": "871BC24BD85804DB7BD0E8047B6D58E7F9D775E9A539DCFA33BA6D82F05B3DAE"
+    }
+  },
+  "types": {
+    "ammo.d.ts": "279803 字节，SHA256 5B467CD2E4FD5C839CF6538DBE445C74659A8DD812955C046F355D73F03552FA；由 extract-docs.py + gen-ammo-dts.js 生成，已复制到本目录 types/ 与前端资产 assets/ammo-20261222-1307/types/。",
+    "engineAmmoDts": "ThreePhysics/src/ammo-custom-build/ammo.d.ts（中文手工版）已同步 4 个新方法声明。"
+  },
+  "patch": {
+    "file": "patches/0011-spherical-cone-swing-damping-centering.patch"
+  },
+  "tests": {
+    "externalForcePrototype": "docs/lift-hook/26-probes/probe-swing-external-force.js: damp2/3/4 settle 2.52/1.85/1.32s（baseline 不收敛）",
+    "constraintProbe": "docs/lift-hook/26-probes/probe-swing-constraint.js（按修正后的惯量重建）：默认 16/64 max 11.92° / settle 0.517s / final 0°；mass1 与 2000 相同；damp1024_only max 0.28°；both1024 max 0.27°；双侧归中 bothCones 的 curB 20°→0（2.5s），bothNoCentering curB 保持 20°。probe-spin-tilt.js：倾斜 20°+自转 ωY=1.5，默认参数下 ωY 0.5s 内≈-0.05、A/B 角度 5s/10s 衰减到 0/0.4°，noSwing 10s 仍持续摆动。",
+    "engineTests": "test-sphericalcone 9/9（含 LiftHook 当前显式传入 1024/1024、setter、TS 层 set/get 与 config 透传）、phase1 12/12、phase2 11/11、phase3 16/16、helper 3/3；ThreePhysics tsc exit 0。",
+    "probeHarnessNote": "旧版原始探针用 shape.calculateLocalInertia(m, info.m_localInertia) 写入的是 Ammo getter 返回的拷贝，导致探针刚体转动惯量为 0；已统一改为独立 btVector3 传入 btRigidBodyConstructionInfo。生产 AmmoBackend/LiftTeleport 写法正确。"
+  },
+  "limitations": [
+    "阻尼/归中默认值为 C++ 固定值（16.0 / 64.0），已暴露到 ThreePhysics TS 层（config + Constraints.setSphericalConeRodSwing/getSphericalConeRodSwing），尚未映射到编辑器/挂点数据层；实际场景（含风场、加减速）下的手感未做现场标定。",
+    "摆动静止行只在所有启用圆锥内部生效；越界瞬间（最多一帧超调 ~0.4°~1.5°）由单边硬限位纠正。",
+    "Electron XGF 打包资产未同步（当前环境不做）。",
+    "前端 assets/ammo-20261222-1307 被 gitignore 忽略，未纳入主仓提交。"
+  ]
+}

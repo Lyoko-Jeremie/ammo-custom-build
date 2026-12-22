@@ -1,0 +1,11 @@
+[1/6] Generating ammo bindings
+[2/6] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btSphericalConeRodConstraint.cpp.o
+[3/6] Linking CXX static library bullet\src\BulletDynamics\libBulletDynamics.a
+[4/6] Building ammo bindings
+[5/6] Building ammo webassembly
+emcc:WARNING: --llvm-lto ignored when using llvm backend
+emcc: warning: EXTRA_EXPORTED_RUNTIME_METHODS is deprecated, please use EXPORTED_RUNTIME_METHODS instead [-Wdeprecated]
+[6/6] Building ammo javascript
+emcc:WARNING: --llvm-lto ignored when using llvm backend
+emcc: warning: EXTRA_EXPORTED_RUNTIME_METHODS is deprecated, please use EXPORTED_RUNTIME_METHODS instead [-Wdeprecated]
+emcc: warning: enabling transpilation via closure due to browser version settings.  This warning can be suppressed by passing `--closure=1` or `--closure=0` to opt into our explicitly. [-Wtranspile]
