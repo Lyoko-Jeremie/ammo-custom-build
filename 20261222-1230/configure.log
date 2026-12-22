@@ -1,0 +1,17 @@
+-- Found Python3: E:/Code/emsdk/python/3.9.2-nuget_64bit/python.exe (found version "3.9.2") found components: Interpreter
+CMake Deprecation Warning at bullet/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+OPENGL FOUND
+GLGLU
+-- WARNING: you are using the obsolete 'GLU' package, please use 'OpenGL' instead
+-- Could NOT find OpenGL (missing: OPENGL_opengl_LIBRARY OPENGL_glx_LIBRARY OPENGL_INCLUDE_DIR) 
+-- Configuring done (2.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: P:/ammo-custom-build/20261222-1230/build

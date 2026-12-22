@@ -1,0 +1,78 @@
+{
+  "stage": "spherical-cone-rod-constraint",
+  "builtAt": "2026-12-22T12:30:00+08:00",
+  "ammoCommit": "2a53edf",
+  "worktreeDirty": false,
+  "note": "在 20261218-1711 之上新增自定义约束 btSphericalConeRodConstraint（type=12）：两球铰分别在两挂点球心 pivotInA/pivotInB，中间为双边刚性定长杆 length；每侧可选球面圆锥硬限位（本地轴 axisLocal、半角 halfAngle 弧度，单边 [0,+INF] 行）。行数 1 + coneAEnabled + coneBEnabled，nub=1；半角 >= π-1e-5 自动关闭该侧限位（整球退化）。btTypedConstraint::setOneWayMode 白名单放宽支持新类型，求解器通用 oneWay 对多行生效。IDL 暴露全部 getter/setter（含 ERP/CFM、CurrentDistance/CurrentAngleA/B、pivot 读写等）。",
+  "baseBuild": "20261218-1711",
+  "sourceFiles": [
+    "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h",
+    "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.cpp",
+    "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h",
+    "bullet/src/BulletDynamics/CMakeLists.txt",
+    "ammo.h",
+    "ammo.idl",
+    "docs/ammo-docs.json",
+    "types/ammo.d.ts"
+  ],
+  "addedApi": {
+    "btSphericalConeRodConstraint": [
+      "constructor(rbA: btRigidBody, rbB: btRigidBody, pivotInA: btVector3, pivotInB: btVector3, length: number)",
+      "setConeLimitA/B(enabled: boolean, axisLocal: btVector3, halfAngle: number)",
+      "getConeLimitAEnabled()/getConeLimitBEnabled(): boolean",
+      "getConeAxisA/B(): btVector3",
+      "getConeHalfAngleA/B(): number",
+      "getLength()/setLength(length: number)",
+      "getPivotInA/B()/setPivotInA/B(pivot: btVector3)",
+      "set/getLengthErpFactor(erp: number)",
+      "set/getLengthCfm(cfm: number)",
+      "set/getConeErpFactor(erp: number)",
+      "set/getConeCfm(cfm: number)",
+      "getCurrentAngleA()/getCurrentAngleB()/getCurrentDistance()",
+      "implements btTypedConstraint (setOneWayMode/getOneWayMode 等)"
+    ]
+  },
+  "toolchain": {
+    "emsdk": "3.1.35",
+    "cmake": "4.3.1-msvc1",
+    "ninja": "1.13.2",
+    "closure": false,
+    "buildConfig": "Release (-O3 -DNDEBUG)",
+    "extraConfigureFlags": [
+      "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+      "-DPython3_EXECUTABLE=E:/Code/emsdk/python/3.9.2-nuget_64bit/python.exe",
+      "-DPYTHON=E:/Code/emsdk/python/3.9.2-nuget_64bit/python.exe"
+    ]
+  },
+  "artifacts": {
+    "ammo.js": {
+      "bytes": 3117516,
+      "sha256": "2C38269E8ED14EF9C8AEB0D79C7B01CDA410EFB0384B8E66688D6B0E15B88994"
+    },
+    "ammo.wasm.js": {
+      "bytes": 1242235,
+      "sha256": "2738772991CD04C10F8436AEBDDE62222FA3F9243B116BD6C2D9C39F25F52B15"
+    },
+    "ammo.wasm.wasm": {
+      "bytes": 911973,
+      "sha256": "9E2CC31C0C717D6BA14D0F3C53F655043C852E53CFDD82BF5FBDA9563FADD238"
+    }
+  },
+  "types": {
+    "ammo.d.ts": "278670 字节，SHA256 194270A527B730FD4FF869DBFEEA491B88B090FBC90D584D0C192CE802ED9294；由 extract-docs.py + gen-ammo-dts.js 生成，已复制到本目录 types/ 与前端资产 assets/ammo-20261222-1230/types/。",
+    "engineAmmoDts": "ThreePhysics/src/ammo-custom-build/ammo.d.ts（中文手工版）已同步 btSphericalConeRodConstraint 声明与 setOneWayMode 注释。"
+  },
+  "patch": {
+    "file": "patches/0010-spherical-cone-rod-constraint.patch"
+  },
+  "tests": {
+    "rawProbe": "docs/lift-hook/25-probes/probe-constraint-raw.js: type=12, oneWay=1, 20° limit maxAngle 22.277°, free 82.37°, maxDistErr 0.00697m",
+    "note": "既有 Ammo 测试套件未在本目录重复复制运行；PhantasyIsland 回归测试（CCD/GImpact/LiftHook/phase1-3/sphericalcone/helper/editor 14）全过。"
+  },
+  "limitations": [
+    "ERP/CFM 已暴露到 C++/IDL/ThreePhysics，但尚未映射到挂点数据层；限位动态超调约 2.3° 未做参数标定。",
+    "Electron XGF 打包资产未同步（当前环境不做）。",
+    "前端 assets/ammo-20261222-1230 被 gitignore 忽略，未纳入主仓提交。"
+  ]
+}
+
