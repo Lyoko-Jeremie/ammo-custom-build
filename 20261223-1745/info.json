@@ -1,0 +1,28 @@
+{
+  "stage": "spherical-cone-three-switches",
+  "builtAt": "2026-12-23T09:45:00.000Z",
+  "baseBuild": "20261222-1307",
+  "note": "在 20261222-1307 之上拆分 btSphericalConeRodConstraint 的球面圆锥三开关：m_coneXEnabled 仅表示几何有效；新增 m_hardLimitXEnabled/m_softCenteringXEnabled 分别门控硬限位行与软归中行；软摆动阻尼由 swingDamping>0 与两侧开关 makeHook 决定（关闭任一侧摆动阻尼开关时 LiftHook 传 swingDamping=0）。新增 8 个 IDL/TS 方法：set/getConeHardLimitEnabledA/B、set/getConeSoftCenteringEnabledA/B。软摆动阻尼/软归中默认仍为 16/64，LiftHook 生产显式传质量关联的 swingDamping/swingCentering。",
+  "sourceFiles": [
+    "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h",
+    "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.cpp",
+    "ammo.idl"
+  ],
+  "addedApi": {
+    "btSphericalConeRodConstraint": [
+      "setConeHardLimitEnabledA(enabled: boolean): void",
+      "getConeHardLimitEnabledA(): boolean",
+      "setConeHardLimitEnabledB(enabled: boolean): void",
+      "getConeHardLimitEnabledB(): boolean",
+      "setConeSoftCenteringEnabledA(enabled: boolean): void",
+      "getConeSoftCenteringEnabledA(): boolean",
+      "setConeSoftCenteringEnabledB(enabled: boolean): void",
+      "getConeSoftCenteringEnabledB(): boolean"
+    ]
+  },
+  "artifacts": {
+    "ammo.js": {"size": 3137692},
+    "ammo.wasm.js": {"size": 1250035},
+    "ammo.wasm.wasm": {"size": 917938}
+  }
+}

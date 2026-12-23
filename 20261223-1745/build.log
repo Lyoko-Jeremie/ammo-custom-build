@@ -1,0 +1,189 @@
+[1/158] Generating ammo bindings
+[2/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/BroadphaseCollision/btBroadphaseProxy.cpp.o
+[3/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/BroadphaseCollision/btCollisionAlgorithm.cpp.o
+[4/158] Building CXX object bullet/Extras/Serialize/BulletFileLoader/CMakeFiles/BulletFileLoader.dir/bChunk.cpp.o
+[5/158] Building CXX object bullet/src/BulletSoftBody/CMakeFiles/BulletSoftBody.dir/btSoftBodyRigidBodyCollisionConfiguration.cpp.o
+[6/158] Building CXX object bullet/src/BulletSoftBody/CMakeFiles/BulletSoftBody.dir/btSoftRigidCollisionAlgorithm.cpp.o
+[7/158] Building CXX object bullet/src/BulletSoftBody/CMakeFiles/BulletSoftBody.dir/btSoftSoftCollisionAlgorithm.cpp.o
+[8/158] Building CXX object bullet/src/BulletSoftBody/CMakeFiles/BulletSoftBody.dir/btDefaultSoftBodySolver.cpp.o
+[9/158] Building CXX object bullet/Extras/Serialize/BulletFileLoader/CMakeFiles/BulletFileLoader.dir/btBulletFile.cpp.o
+[10/158] Building CXX object bullet/src/BulletSoftBody/CMakeFiles/BulletSoftBody.dir/btSoftRigidDynamicsWorld.cpp.o
+[11/158] Building CXX object bullet/Extras/Serialize/BulletFileLoader/CMakeFiles/BulletFileLoader.dir/bDNA.cpp.o
+[12/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/BroadphaseCollision/btDbvt.cpp.o
+[13/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/BroadphaseCollision/btAxisSweep3.cpp.o
+[14/158] Building CXX object bullet/src/BulletSoftBody/CMakeFiles/BulletSoftBody.dir/btSoftBodyConcaveCollisionAlgorithm.cpp.o
+[15/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/BroadphaseCollision/btDispatcher.cpp.o
+[16/158] Building CXX object bullet/Extras/Serialize/BulletFileLoader/CMakeFiles/BulletFileLoader.dir/bFile.cpp.o
+P:/ammo.js-kripken/bullet/Extras/Serialize/BulletFileLoader/bFile.cpp:1273:21: warning: format specifies type 'int' but the argument has type 'void *' [-Wformat]
+                                                printf("%d ", array[a]);
+                                                        ~~    ^~~~~~~~
+P:/ammo.js-kripken/bullet/Extras/Serialize/BulletFileLoader/bFile.cpp:1291:20: warning: format specifies type 'int' but the argument has type 'void *' [-Wformat]
+                                        printf("%d ", ptr);
+                                                ~~    ^~~
+P:/ammo.js-kripken/bullet/Extras/Serialize/BulletFileLoader/bFile.cpp:1472:42: warning: format specifies type 'int' but the argument has type 'void *' [-Wformat]
+                                        printf(" <%s pointer=%d>\n",oldType,dataChunk.oldPtr);
+                                                             ~~             ^~~~~~~~~~~~~~~~
+3 warnings generated.
+[17/158] Building CXX object bullet/src/BulletSoftBody/CMakeFiles/BulletSoftBody.dir/btSoftBodyHelpers.cpp.o
+[18/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/BroadphaseCollision/btMultiSapBroadphase.cpp.o
+[19/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/BroadphaseCollision/btDbvtBroadphase.cpp.o
+[20/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btActivatingCollisionAlgorithm.cpp.o
+[21/158] Building CXX object bullet/Extras/Serialize/BulletWorldImporter/CMakeFiles/BulletWorldImporter.dir/btBulletWorldImporter.cpp.o
+[22/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/BroadphaseCollision/btSimpleBroadphase.cpp.o
+[23/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btBoxBoxCollisionAlgorithm.cpp.o
+[24/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/BroadphaseCollision/btOverlappingPairCache.cpp.o
+[25/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btCollisionObject.cpp.o
+[26/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btBox2dBox2dCollisionAlgorithm.cpp.o
+[27/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btCollisionDispatcher.cpp.o
+[28/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btBoxBoxDetector.cpp.o
+[29/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btCompoundCollisionAlgorithm.cpp.o
+[30/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/BroadphaseCollision/btQuantizedBvh.cpp.o
+[31/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btCompoundCompoundCollisionAlgorithm.cpp.o
+[32/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btConvexConcaveCollisionAlgorithm.cpp.o
+[33/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btEmptyCollisionAlgorithm.cpp.o
+[34/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btConvexPlaneCollisionAlgorithm.cpp.o
+[35/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btDefaultCollisionConfiguration.cpp.o
+[36/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btConvex2dConvex2dAlgorithm.cpp.o
+[37/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btHashedSimplePairCache.cpp.o
+[38/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btGhostObject.cpp.o
+[39/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btManifoldResult.cpp.o
+[40/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btConvexConvexAlgorithm.cpp.o
+[41/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btSimulationIslandManager.cpp.o
+[42/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btCollisionWorld.cpp.o
+[43/158] Building CXX object bullet/Extras/Serialize/BulletWorldImporter/CMakeFiles/BulletWorldImporter.dir/btWorldImporter.cpp.o
+[44/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btSphereBoxCollisionAlgorithm.cpp.o
+[45/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btSphereTriangleCollisionAlgorithm.cpp.o
+[46/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btSphereSphereCollisionAlgorithm.cpp.o
+[47/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btUnionFind.cpp.o
+[48/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/btInternalEdgeUtility.cpp.o
+[49/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionDispatch/SphereTriangleDetector.cpp.o
+[50/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btBox2dShape.cpp.o
+[51/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btBoxShape.cpp.o
+[52/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btCollisionShape.cpp.o
+[53/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btCapsuleShape.cpp.o
+[54/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btConcaveShape.cpp.o
+[55/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btConeShape.cpp.o
+[56/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btBvhTriangleMeshShape.cpp.o
+[57/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btCompoundShape.cpp.o
+[58/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btConvexInternalShape.cpp.o
+[59/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btConvexPointCloudShape.cpp.o
+[60/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btConvexHullShape.cpp.o
+[61/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btConvex2dShape.cpp.o
+[62/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btConvexShape.cpp.o
+[63/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btConvexPolyhedron.cpp.o
+[64/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btConvexTriangleMeshShape.cpp.o
+[65/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btHeightfieldTerrainShape.cpp.o
+[66/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btEmptyShape.cpp.o
+[67/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btMinkowskiSumShape.cpp.o
+[68/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btCylinderShape.cpp.o
+[69/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btMultimaterialTriangleMeshShape.cpp.o
+[70/158] Building CXX object bullet/src/BulletSoftBody/CMakeFiles/BulletSoftBody.dir/btSoftBody.cpp.o
+P:/ammo.js-kripken/bullet/src/BulletSoftBody/btSoftBody.cpp:382:22: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+        a.m_node->m_battach     =       1;
+                                ^       ~
+P:/ammo.js-kripken/bullet/src/BulletSoftBody/btSoftBody.cpp:1146:42: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+                                        m_links[m_links.size()-1].m_bbending=1;
+                                                                            ^~
+P:/ammo.js-kripken/bullet/src/BulletSoftBody/btSoftBody.cpp:2797:23: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+        impulse.m_asVelocity    =       1;
+                                ^       ~
+P:/ammo.js-kripken/bullet/src/BulletSoftBody/btSoftBody.cpp:2842:23: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+        impulse.m_asVelocity    =       1;
+                                ^       ~
+P:/ammo.js-kripken/bullet/src/BulletSoftBody/btSoftBody.cpp:2888:23: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+        impulse.m_asVelocity    =       1;
+                                ^       ~
+5 warnings generated.
+[71/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btSphereShape.cpp.o
+[72/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btMultiSphereShape.cpp.o
+[73/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btScaledBvhTriangleMeshShape.cpp.o
+[74/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btStaticPlaneShape.cpp.o
+[75/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btOptimizedBvh.cpp.o
+[76/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btTetrahedronShape.cpp.o
+[77/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btShapeHull.cpp.o
+[78/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btTriangleBuffer.cpp.o
+[79/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btTriangleCallback.cpp.o
+[80/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btStridingMeshInterface.cpp.o
+[81/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btTriangleIndexVertexArray.cpp.o
+[82/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btTriangleIndexVertexMaterialArray.cpp.o
+[83/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btPolyhedralConvexShape.cpp.o
+[84/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btTriangleMeshShape.cpp.o
+[85/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btTriangleMesh.cpp.o
+[86/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/CollisionShapes/btUniformScalingShape.cpp.o
+[87/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/Gimpact/btGenericPoolAllocator.cpp.o
+[88/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/Gimpact/btContactProcessing.cpp.o
+[89/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/Gimpact/btGImpactBvh.cpp.o
+[90/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/Gimpact/gim_memory.cpp.o
+[91/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/Gimpact/btTriangleShapeEx.cpp.o
+[92/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/Gimpact/gim_box_set.cpp.o
+[93/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/Gimpact/btGImpactQuantizedBvh.cpp.o
+[94/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/NarrowPhaseCollision/btConvexCast.cpp.o
+[95/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/Gimpact/gim_tri_collision.cpp.o
+[96/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/Gimpact/gim_contact.cpp.o
+[97/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/NarrowPhaseCollision/btContinuousConvexCollision.cpp.o
+[98/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/Gimpact/btGImpactShape.cpp.o
+[99/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/NarrowPhaseCollision/btGjkConvexCast.cpp.o
+[100/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/NarrowPhaseCollision/btGjkEpaPenetrationDepthSolver.cpp.o
+[101/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/Gimpact/btGImpactCollisionAlgorithm.cpp.o
+[102/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/NarrowPhaseCollision/btGjkPairDetector.cpp.o
+[103/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/NarrowPhaseCollision/btPersistentManifold.cpp.o
+[104/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/NarrowPhaseCollision/btMinkowskiPenetrationDepthSolver.cpp.o
+[105/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/NarrowPhaseCollision/btRaycastCallback.cpp.o
+[106/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/NarrowPhaseCollision/btGjkEpa2.cpp.o
+[107/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/NarrowPhaseCollision/btSubSimplexConvexCast.cpp.o
+[108/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/NarrowPhaseCollision/btVoronoiSimplexSolver.cpp.o
+[109/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btContactConstraint.cpp.o
+[110/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btGearConstraint.cpp.o
+[111/158] Building CXX object bullet/src/BulletCollision/CMakeFiles/BulletCollision.dir/NarrowPhaseCollision/btPolyhedralContactClipping.cpp.o
+[112/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btFixedConstraint.cpp.o
+[113/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btGeneric6DofSpringConstraint.cpp.o
+[114/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Character/btKinematicCharacterController.cpp.o
+[115/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btHinge2Constraint.cpp.o
+[116/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btPoint2PointConstraint.cpp.o
+[117/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btConeTwistConstraint.cpp.o
+[118/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btGeneric6DofConstraint.cpp.o
+[119/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btSolve2LinearConstraint.cpp.o
+[120/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btHingeConstraint.cpp.o
+[121/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btSphericalConeRodConstraint.cpp.o
+[122/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btTypedConstraint.cpp.o
+[123/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btSliderConstraint.cpp.o
+[124/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btUniversalConstraint.cpp.o
+[125/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Vehicle/btWheelInfo.cpp.o
+[126/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Dynamics/btSimpleDynamicsWorld.cpp.o
+[127/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Dynamics/btRigidBody.cpp.o
+[128/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/ConstraintSolver/btSequentialImpulseConstraintSolver.cpp.o
+[129/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Vehicle/btRaycastVehicle.cpp.o
+[130/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Featherstone/btMultiBodyJointLimitConstraint.cpp.o
+[131/158] Building CXX object bullet/src/LinearMath/CMakeFiles/LinearMath.dir/btAlignedAllocator.cpp.o
+[132/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Dynamics/Bullet-C-API.cpp.o
+[133/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Featherstone/btMultiBodyPoint2Point.cpp.o
+[134/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Featherstone/btMultiBodyJointMotor.cpp.o
+[135/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Featherstone/btMultiBodyConstraint.cpp.o
+[136/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Featherstone/btMultiBodyConstraintSolver.cpp.o
+[137/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Dynamics/btDiscreteDynamicsWorld.cpp.o
+[138/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Featherstone/btMultiBody.cpp.o
+[139/158] Building CXX object bullet/src/LinearMath/CMakeFiles/LinearMath.dir/btGeometryUtil.cpp.o
+[140/158] Building CXX object bullet/src/LinearMath/CMakeFiles/LinearMath.dir/btSerializer.cpp.o
+[141/158] Building CXX object bullet/src/LinearMath/CMakeFiles/LinearMath.dir/btPolarDecomposition.cpp.o
+[142/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/Featherstone/btMultiBodyDynamicsWorld.cpp.o
+[143/158] Building CXX object bullet/src/LinearMath/CMakeFiles/LinearMath.dir/btQuickprof.cpp.o
+[144/158] Building CXX object bullet/src/LinearMath/CMakeFiles/LinearMath.dir/btVector3.cpp.o
+[145/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/MLCPSolvers/btDantzigLCP.cpp.o
+[146/158] Building CXX object bullet/src/LinearMath/CMakeFiles/LinearMath.dir/btConvexHull.cpp.o
+[147/158] Linking CXX static library bullet\Extras\Serialize\BulletWorldImporter\libBulletWorldImporter.a
+[148/158] Linking CXX static library bullet\Extras\Serialize\BulletFileLoader\libBulletFileLoader.a
+[149/158] Linking CXX static library bullet\src\BulletSoftBody\libBulletSoftBody.a
+[150/158] Building CXX object bullet/src/BulletDynamics/CMakeFiles/BulletDynamics.dir/MLCPSolvers/btMLCPSolver.cpp.o
+[151/158] Linking CXX static library bullet\src\BulletCollision\libBulletCollision.a
+[152/158] Building CXX object bullet/src/LinearMath/CMakeFiles/LinearMath.dir/btConvexHullComputer.cpp.o
+[153/158] Linking CXX static library bullet\src\BulletDynamics\libBulletDynamics.a
+[154/158] Linking CXX static library bullet\src\LinearMath\libLinearMath.a
+[155/158] Building ammo bindings
+[156/158] Building ammo DNA C API
+[157/158] Building ammo webassembly
+emcc:WARNING: --llvm-lto ignored when using llvm backend
+emcc: warning: EXTRA_EXPORTED_RUNTIME_METHODS is deprecated, please use EXPORTED_RUNTIME_METHODS instead [-Wdeprecated]
+[158/158] Building ammo javascript
+emcc:WARNING: --llvm-lto ignored when using llvm backend
+emcc: warning: EXTRA_EXPORTED_RUNTIME_METHODS is deprecated, please use EXPORTED_RUNTIME_METHODS instead [-Wdeprecated]
+emcc: warning: enabling transpilation via closure due to browser version settings.  This warning can be suppressed by passing `--closure=1` or `--closure=0` to opt into our explicitly. [-Wtranspile]
