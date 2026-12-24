@@ -1,0 +1,27 @@
+[1/6] Generating ammo bindings
+[2/6] Building ammo bindings
+[3/6] Building CXX object bullet/src/BulletSoftBody/CMakeFiles/BulletSoftBody.dir/btSoftBody.cpp.o
+P:/ammo.js-kripken/bullet/src/BulletSoftBody/btSoftBody.cpp:387:22: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+        a.m_node->m_battach     =       1;
+                                ^       ~
+P:/ammo.js-kripken/bullet/src/BulletSoftBody/btSoftBody.cpp:1151:42: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+                                        m_links[m_links.size()-1].m_bbending=1;
+                                                                            ^~
+P:/ammo.js-kripken/bullet/src/BulletSoftBody/btSoftBody.cpp:2923:23: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+        impulse.m_asVelocity    =       1;
+                                ^       ~
+P:/ammo.js-kripken/bullet/src/BulletSoftBody/btSoftBody.cpp:2968:23: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+        impulse.m_asVelocity    =       1;
+                                ^       ~
+P:/ammo.js-kripken/bullet/src/BulletSoftBody/btSoftBody.cpp:3014:23: warning: implicit truncation from 'int' to a one-bit wide bit-field changes value from 1 to -1 [-Wsingle-bit-bitfield-constant-conversion]
+        impulse.m_asVelocity    =       1;
+                                ^       ~
+5 warnings generated.
+[4/6] Linking CXX static library bullet\src\BulletSoftBody\libBulletSoftBody.a
+[5/6] Building ammo webassembly
+emcc:WARNING: --llvm-lto ignored when using llvm backend
+emcc: warning: EXTRA_EXPORTED_RUNTIME_METHODS is deprecated, please use EXPORTED_RUNTIME_METHODS instead [-Wdeprecated]
+[6/6] Building ammo javascript
+emcc:WARNING: --llvm-lto ignored when using llvm backend
+emcc: warning: EXTRA_EXPORTED_RUNTIME_METHODS is deprecated, please use EXPORTED_RUNTIME_METHODS instead [-Wdeprecated]
+emcc: warning: enabling transpilation via closure due to browser version settings.  This warning can be suppressed by passing `--closure=1` or `--closure=0` to opt into our explicitly. [-Wtranspile]

@@ -1,0 +1,30 @@
+{
+  "stage": "soft-body-fixed-rope-chain",
+  "builtAt": "2026-12-24T11:20:00.000+08:00",
+  "baseBuild": "20261223-1745",
+  "note": "在 Bullet 2.82 btSoftBody::solveConstraints 的位置迭代中增加固定链长 Gauss-Seidel 距离投影（默认关闭、默认 128 遍，按 m_im 分配修正），速度继续由 Bullet 推导；弹性模式支持通过 setFixedRopeChainStretchCapEnabled/setFixedRopeChainMaxLength 做总长上限单向钳制。PhantasyPhysics 已移除 JS 步后硬投影层，改由原生接口驱动。",
+  "sourceFiles": [
+    "bullet/src/BulletSoftBody/btSoftBody.h",
+    "bullet/src/BulletSoftBody/btSoftBody.cpp",
+    "ammo.idl"
+  ],
+  "addedApi": {
+    "btSoftBody": [
+      "setFixedRopeChainEnabled(enabled: boolean): void",
+      "getFixedRopeChainEnabled(): boolean",
+      "setFixedRopeChainRestSegmentLength(restLength: number): void",
+      "getFixedRopeChainRestSegmentLength(): number",
+      "setFixedRopeChainIterations(iterations: number): void",
+      "getFixedRopeChainIterations(): number",
+      "setFixedRopeChainStretchCapEnabled(enabled: boolean): void",
+      "getFixedRopeChainStretchCapEnabled(): boolean",
+      "setFixedRopeChainMaxLength(maxLength: number): void",
+      "getFixedRopeChainMaxLength(): number"
+    ]
+  },
+  "artifacts": {
+    "ammo.js": {"size": 3145923},
+    "ammo.wasm.js": {"size": 1255755},
+    "ammo.wasm.wasm": {"size": 919091}
+  }
+}
